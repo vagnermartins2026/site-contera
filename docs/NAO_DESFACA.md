@@ -1,0 +1,30 @@
+# NÃO DESFAÇA — Site da Contera
+
+> Leia antes de qualquer mudança. Cada linha tem data e evidência.
+
+## 1. Decisões do dono (não reabrir sem fato novo)
+| Data | Decisão | Por quê | Evidência |
+|---|---|---|---|
+| 2026-12-02 | Site estático no repositório, sem builder | Sem crédito de builder, rápido, versionado | conversa de 2026-12-02; `site/` |
+| 2026-12-02 | B2B sob medida, sem preço público | Preço depende do escopo | `site/BACKLOG_DONO.md` D-09 |
+| 2026-12-02 | Prova só real (rascunho trava o lançamento) | Regra de prova honesta | `site/teste.mjs` §10 |
+
+## 2. Configurações que já quebraram produção (não voltar atrás)
+| Data | O que quebrou | O que não fazer de novo | Evidência |
+|---|---|---|---|
+| 2026-12-02 | Cases em 2 colunas no celular → rolagem lateral (438 px em tela de 390) | Toda grade precisa de 1 coluna abaixo de 760 px; o teste mede 10 larguras | `site/src/estilo.css` (.cases) |
+| 2026-12-02 | Marcador de lista dos serviços invadiu a numeração do fluxo do ERP | Estilo de lista com escopo `.servico ul li`, nunca `.servico li` | `site/src/estilo.css` |
+
+## 3. Divergências conhecidas (parece erro, mas é assim de propósito)
+| O que parece errado | Por que está assim | Evidência |
+|---|---|---|
+| Botões dizem "por e-mail" e não WhatsApp | Número do WhatsApp ainda não informado; troca sozinho quando `CONTATO.whatsapp` for preenchido | D-01 |
+| Google não acha o site / nota de SEO baixa na prévia | `indexar:false` de propósito (meta noindex + X-Robots-Tag + robots Disallow) | D-08 |
+| Rodapé com razão social da Contabilize Campinas | É a empresa que emite as propostas hoje | D-11 |
+| `contera-escuro.svg` é a logo oficial clara com o texto em #F8FAFC | Versão da assinatura oficial para fundo escuro, sem tagline (a oficial escura tem tagline ilegível no topo) | `site/public/marca/` |
+| Não existe `ct_v2_*.svg` | Os arquivos `ct_v2_*` da skill contera-dev são de outra marca ("Contabilize Tudo") — não usar | conferido em 2026-12-02 |
+
+## 4. Mudanças aplicadas fora do repositório (painel, DNS)
+| Data | O quê | Onde | Versão |
+|---|---|---|---|
+| — | nada ainda | — | — |

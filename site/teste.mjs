@@ -1,0 +1,196 @@
+// teste.mjs — PORTÃO do site. Termina em "tudo certo" ou sai com código 1.
+// Uso: node site/teste.mjs              (prévia)
+//      node site/teste.mjs --lancamento (exige zero rascunho, legais revisados, WhatsApp e indexar:true)
+//      node site/teste.mjs --sem-navegador
+import { createServer } from "node:http";
+import { existsSync, readFileSync, statSync } from "node:fs";
+import { dirname, extname, join } from "node:path";
+import { fileURLToPath } from "node:url";
+import { createRequire } from "node:module";
+import * as C from "./marca.config.mjs";
+import { construir } from "./build.mjs";
+
+const RAIZ = dirname(fileURLToPath(import.meta.url));
+const DIST = join(RAIZ, "dist");
+const LANCAMENTO = process.argv.includes("--lancamento");
+const SEM_NAVEGADOR = process.argv.includes("--sem-navegador");
+const falhas = [];
+let ok = 0;
+const conferir = (cond, msg) => (cond ? ok++ : falhas.push(msg));
+
+construir();
+const ler = (f) => readFileSync(join(DIST, f), "utf8");
+const PAGINAS = ["index.html", "termos.html", "privacidade.html", "404.html"];
+const html = Object.fromEntries(PAGINAS.map((f) => [f, ler(f)]));
+const texto = (s) => s.replace(/<script[\s\S]*?<\/script>/g, " ").replace(/<[^>]+>/g, " ").replace(/\s+/g, " ");
+const decod = (s) => s.replace(/&amp;/g, "&").replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&lt;/g, "<").replace(/&gt;/g, ">");
+
+// 1. arquivos obrigatórios
+for (const f of [...PAGINAS, "robots.txt", "sitemap.xml", "llms.txt", "_headers", "og.png", "favicon.ico", "favicon.svg",
+  "icone-192.png", "icone-512.png", "apple-touch-icon.png", "assets/estilo.css", "assets/site.js",
+  "marca/contera-escuro.svg", "marca/monograma.svg", "fonts/Geist-Bold.woff2", "fonts/inter-latin-400-normal.woff2"])
+  conferir(existsSync(join(DIST, f)), `arquivo ausente em dist: ${f}`);
+
+// 2. termos proibidos e lixo de build (texto visível + llms.txt)
+const visivel = { ...Object.fromEntries(PAGINAS.map((f) => [f, texto(html[f])])), "llms.txt": ler("llms.txt") };
+for (const [f, t] of Object.entries(visivel)) {
+  for (const p of C.PROIBIDOS) {
+    const re = /^[\w ]+$/.test(p) ? new RegExp(`\\b${p}\\b`, p === "NaN" ? "" : "i") : null;
+    conferir(re ? !re.test(t) : !t.includes(p), `${f}: termo proibido "${p}"`);
+  }
+  conferir(!/\d[\d,.]*\s?%[^.]{0,60}disponib|disponib[^.]{0,60}\d[\d,.]*\s?%/i.test(t), `${f}: percentual de disponibilidade`);
+  conferir(!/\$\{|\{\{/.test(t), `${f}: marcador de template vazou`);
+}
+
+// 3. SEO por página
+for (const f of PAGINAS) {
+  const s = html[f];
+  const titulo = decod((s.match(/<title>([^<]*)<\/title>/) || [])[1] || "");
+  const desc = decod((s.match(/<meta name="description" content="([^"]*)"/) || [])[1] || "");
+  conferir(/<html lang="pt-BR">/.test(s), `${f}: sem lang pt-BR`);
+  conferir(titulo.length >= 20 && titulo.length <= 60, `${f}: title com ${titulo.length} caracteres (20-60)`);
+  conferir(desc.length >= 80 && desc.length <= 160, `${f}: description com ${desc.length} caracteres (80-160)`);
+  conferir((s.match(/<h1[\s>]/g) || []).length === 1, `${f}: precisa de exatamente 1 H1`);
+  const can = (s.match(/<link rel="canonical" href="([^"]+)"/) || [])[1] || "";
+  conferir(can && !can.endsWith(".html"), `${f}: canonical ausente ou com .html`);
+  conferir(s.includes('property="og:image"') && s.includes('og:locale" content="pt_BR"'), `${f}: Open Graph incompleto`);
+  const robo = (s.match(/<meta name="robots" content="([^"]+)"/) || [])[1];
+  conferir(robo === (C.CHAVES.indexar ? "index, follow" : "noindex, nofollow"), `${f}: meta robots não segue a chave indexar`);
+  conferir(!/\sstyle="/.test(s), `${f}: atributo style inline (quebra a CSP)`);
+  for (const img of s.match(/<img\b[^>]*>/g) || []) conferir(/\salt="/.test(img), `${f}: imagem sem alt: ${img.slice(0, 80)}`);
+}
+
+// 4. prévia fora do Google nas 3 camadas (ou liberada quando indexar:true)
+const robots = ler("robots.txt");
+const headers = ler("_headers");
+if (C.CHAVES.indexar) {
+  conferir(/Allow: \//.test(robots) && /Sitemap: /.test(robots), "robots.txt deveria liberar e citar o sitemap");
+  conferir(!/X-Robots-Tag/.test(headers), "_headers ainda tem X-Robots-Tag noindex");
+} else {
+  conferir(/Disallow: \//.test(robots), "robots.txt da prévia deveria ter Disallow: /");
+  conferir(/X-Robots-Tag: noindex/.test(headers), "_headers da prévia sem X-Robots-Tag noindex");
+}
+for (const h of ["X-Content-Type-Options", "Referrer-Policy", "X-Frame-Options", "Permissions-Policy", "Strict-Transport-Security", "Content-Security-Policy"])
+  conferir(headers.includes(h), `_headers sem ${h}`);
+conferir(!/unsafe-inline/.test(headers), "CSP com unsafe-inline");
+
+// 5. JSON-LD válido e FAQPage = seção FAQ
+const blocos = [...html["index.html"].matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map((m) => m[1]);
+let grafo = [];
+try { grafo = blocos.flatMap((b) => JSON.parse(b)["@graph"] || []); } catch (e) { falhas.push("JSON-LD inválido: " + e.message); }
+const faqLd = grafo.find((n) => n["@type"] === "FAQPage");
+const faqHtml = (html["index.html"].match(/<details class="faq-item"/g) || []).length;
+conferir(faqLd && faqLd.mainEntity.length === faqHtml && faqHtml === C.FAQ.length, `FAQPage (${faqLd?.mainEntity.length}) ≠ seção FAQ (${faqHtml})`);
+conferir(C.FAQ.length >= 5, "FAQ com menos de 5 objeções");
+const org = grafo.find((n) => n["@type"] === "Organization");
+conferir(org && org.taxID === C.EMPRESA.cnpj && org.legalName === C.EMPRESA.razaoSocial, "Organization sem CNPJ/razão social da config");
+conferir(!grafo.some((n) => n.aggregateRating || n.review), "JSON-LD com avaliação sem avaliação real");
+
+// 6. rodapé legal (Decreto 7.962/2013) em toda página
+for (const f of PAGINAS) {
+  const t = texto(html[f]);
+  for (const campo of [C.EMPRESA.razaoSocial, C.EMPRESA.cnpj, C.EMPRESA.email, C.EMPRESA.endereco])
+    conferir(campo && decod(t).includes(campo), `${f}: rodapé sem "${campo}"`);
+}
+
+// 7. links: âncoras internas existem; contato aponta para o canal da config
+const idx = html["index.html"];
+const ids = new Set([...idx.matchAll(/\sid="([^"]+)"/g)].map((m) => m[1]));
+for (const m of idx.matchAll(/href="#([^"]*)"/g)) conferir(ids.has(m[1]), `âncora quebrada: #${m[1]}`);
+for (const f of PAGINAS) for (const m of html[f].matchAll(/href="\/(#[^"]+)"/g)) conferir(ids.has(m[1].slice(1)), `${f}: âncora quebrada /${m[1]}`);
+for (const f of PAGINAS) for (const m of html[f].matchAll(/href="\/([a-z0-9-]+)"/g)) conferir(existsSync(join(DIST, m[1] + ".html")), `${f}: link interno quebrado /${m[1]}`);
+const contatos = [...idx.matchAll(/data-evento="cta_contato"/g)].length;
+conferir(contatos >= 4, `CTA de contato aparece só ${contatos}× (mínimo 4: topo, hero, meio, final)`);
+if (C.CONTATO.whatsapp) {
+  conferir(/^55\d{10,11}$/.test(C.CONTATO.whatsapp), "CONTATO.whatsapp fora do formato 55DDDNÚMERO");
+  conferir(idx.includes(`https://wa.me/${C.CONTATO.whatsapp}?text=`), "link do WhatsApp não usa o número da config");
+} else conferir(idx.includes(`mailto:${C.EMPRESA.email}?subject=`), "sem WhatsApp, o CTA deveria abrir e-mail");
+
+// 8. contraste dos tokens (texto pequeno ≥ 4,5:1)
+const lum = (hex) => {
+  const [r, g, b] = hex.match(/\w\w/g).map((x) => parseInt(x, 16) / 255).map((c) => (c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4));
+  return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+};
+const contraste = (a, b) => { const [x, y] = [lum(a), lum(b)].sort((p, q) => q - p); return (x + 0.05) / (y + 0.05); };
+const K = C.CORES;
+for (const [fg, bg, nome] of [
+  [K.obsidian, K.frost, "texto/claro"], [K.ardosia, K.frost, "secundário/claro"], [K.ardosia, "#EEF1F6", "secundário/papel"],
+  [K.voltage, K.frost, "accent/claro"], [K.branco, K.voltage, "botão primário"], [K.frost, K.obsidian, "texto/escuro"],
+  [K.mist, K.obsidian, "secundário/escuro"], [K.voltageClaro, K.obsidian, "accent/escuro"], [K.mist, K.carbon, "secundário/cartão"],
+  [K.voltageClaro, K.carbon, "accent/cartão"], ["#CBD5E1", K.obsidian, "corpo/escuro"], ["#78350F", "#FEF3C7", "faixa de prévia"],
+])
+  conferir(contraste(fg, bg) >= 4.5, `contraste ${nome} ${fg} sobre ${bg} = ${contraste(fg, bg).toFixed(2)} (< 4,5)`);
+
+// 9. peso da página inicial (orçamento 600 KB)
+const pesoDe = (f) => statSync(join(DIST, f)).size;
+const peso = ["index.html", "assets/estilo.css", "assets/site.js", "marca/contera-escuro.svg", "marca/monograma.svg",
+  "fonts/Geist-Bold.woff2", "fonts/Geist-SemiBold.woff2", "fonts/inter-latin-400-normal.woff2", "fonts/inter-latin-600-normal.woff2"]
+  .reduce((s, f) => s + pesoDe(f), 0);
+conferir(peso <= 600 * 1024, `página inicial pesa ${(peso / 1024).toFixed(0)} KB (orçamento 600 KB)`);
+conferir(pesoDe("og.png") <= 300 * 1024, "og.png acima de 300 KB");
+
+// 10. lançamento
+const tudo = Object.values(html).join("\n") + ler("llms.txt");
+const marcas = tudo.match(/\[(PREENCHER|CONFIRMAR|DECIDIR)[^\]]*\]/g) || [];
+const rascunhos = [...C.CASES, ...C.DEPOIMENTOS].filter((x) => x.rascunho).length;
+if (LANCAMENTO) {
+  conferir(rascunhos === 0, `${rascunhos} case(s)/depoimento(s) ainda são rascunho (D-02/D-03)`);
+  conferir(marcas.length === 0, `${marcas.length} marca(s) [PREENCHER/CONFIRMAR/DECIDIR] no site (D-06)`);
+  conferir(C.CHAVES.legaisRevisados, "Termos e Privacidade ainda não revisados (D-06)");
+  conferir(Boolean(C.CONTATO.whatsapp), "WhatsApp não configurado (D-01)");
+  conferir(C.CHAVES.indexar, "indexar:false — o lançamento liga o Google (D-08)");
+  conferir(!/faixa-previa/.test(idx), "faixa de prévia ainda aparece");
+}
+
+// 11. navegador: 10 larguras sem rolagem lateral, sem erro no console, H1 e botão visíveis na 1ª tela do celular
+async function noNavegador() {
+  let chromium;
+  try { ({ chromium } = createRequire(import.meta.url)("playwright")); } catch { console.log("· Playwright ausente — pulei o teste no navegador"); return; }
+  const tipos = { ".html": "text/html; charset=utf-8", ".css": "text/css", ".js": "text/javascript", ".svg": "image/svg+xml", ".png": "image/png", ".woff2": "font/woff2", ".ico": "image/x-icon", ".txt": "text/plain", ".xml": "application/xml" };
+  const srv = createServer((req, res) => {
+    let p = decodeURIComponent(req.url.split("?")[0]);
+    if (p.endsWith("/")) p += "index.html";
+    let f = join(DIST, p);
+    if (!existsSync(f) && existsSync(f + ".html")) f += ".html";
+    if (!existsSync(f) || statSync(f).isDirectory()) { res.writeHead(404, { "content-type": tipos[".html"] }); return res.end(readFileSync(join(DIST, "404.html"))); }
+    res.writeHead(200, { "content-type": tipos[extname(f)] || "application/octet-stream" });
+    res.end(readFileSync(f));
+  });
+  await new Promise((r) => srv.listen(0, r));
+  const base = `http://localhost:${srv.address().port}`;
+  const b = await chromium.launch();
+  try {
+    for (const caminho of ["/", "/termos", "/privacidade", "/nao-existe"]) {
+      for (const w of [320, 360, 375, 390, 414, 768, 820, 1024, 1280, 1440]) {
+        const p = await b.newPage({ viewport: { width: w, height: 844 } });
+        const erros = [];
+        p.on("console", (m) => m.type() === "error" && !/404/.test(m.text()) && erros.push(m.text()));
+        p.on("pageerror", (e) => erros.push(e.message));
+        await p.goto(base + caminho, { waitUntil: "load" });
+        const larg = await p.evaluate(() => document.documentElement.scrollWidth);
+        conferir(larg <= w, `${caminho} @${w}px: rolagem lateral (${larg}px)`);
+        conferir(erros.length === 0, `${caminho} @${w}px: erro no console: ${erros.join(" | ")}`);
+        if (caminho === "/" && w === 390) {
+          const vis = await p.evaluate(() => {
+            const dentro = (el) => { const r = el.getBoundingClientRect(); return r.top >= 0 && r.bottom <= innerHeight; };
+            return { h1: dentro(document.querySelector("h1")), cta: dentro(document.querySelector(".hero-acoes .btn-primario")) };
+          });
+          conferir(vis.h1 && vis.cta, `1ª tela do celular (390×844) sem H1 ou botão inteiros: ${JSON.stringify(vis)}`);
+        }
+        await p.close();
+      }
+    }
+  } finally {
+    await b.close();
+    srv.close();
+  }
+}
+if (!SEM_NAVEGADOR) await noNavegador();
+
+console.log(`${ok} conferências ok · marcas a preencher: ${marcas.length} · rascunhos: ${rascunhos}${LANCAMENTO ? " · modo LANÇAMENTO" : ""}`);
+if (falhas.length) {
+  console.log(`\nREPROVADO — ${falhas.length} falha(s):`);
+  for (const f of falhas) console.log(" ✗ " + f);
+  process.exit(1);
+}
+console.log("tudo certo");
