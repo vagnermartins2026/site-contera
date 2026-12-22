@@ -5,6 +5,7 @@ import { cpSync, mkdirSync, readFileSync, rmSync, writeFileSync, existsSync } fr
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import * as C from "./marca.config.mjs";
+import { custoPlanilha, formatarReais } from "./src/calculadora.js";
 
 const RAIZ = dirname(fileURLToPath(import.meta.url));
 const DIST = join(RAIZ, "dist");
@@ -51,6 +52,8 @@ const css =
   readFileSync(join(RAIZ, "src", "estilo.css"), "utf8") +
   `\n/* gerado da marca.config.mjs */\n:root { ${Object.entries(TOKENS).map(([v, k]) => `--${v}: ${C.CORES[k]};`).join(" ")} }\n`;
 const js = readFileSync(join(RAIZ, "src", "site.js"), "utf8");
+const calcJs = readFileSync(join(RAIZ, "src", "calculadora.js"), "utf8");
+const V_CALC = hashDe(calcJs);
 const V_CSS = hashDe(css);
 const V_JS = hashDe(js);
 
@@ -91,6 +94,7 @@ function head({ titulo, descricao, caminho, jsonld = [] }) {
 <link rel="stylesheet" href="/assets/estilo.css?v=${V_CSS}">
 ${jsonld.map((o) => `<script type="application/ld+json">${ld(o)}</script>`).join("\n")}
 <script src="/assets/site.js?v=${V_JS}" defer></script>
+${caminho === "/" ? `<script type="module" src="/assets/calculadora.js?v=${V_CALC}"></script>` : ""}
 </head>`;
 }
 
@@ -170,6 +174,34 @@ function secaoCases() {
       <h2 id="t-cases">Sistemas que já estão rodando em empresas de verdade.</h2>
     </div>
     <div class="cases">${cards}</div>
+  </div>
+</section>`;
+}
+
+function secaoDores() {
+  const D = C.DORES, K = C.CALCULADORA, p = K.padrao;
+  const r = custoPlanilha(p);
+  if (!r.ok) throw new Error("CALCULADORA.padrao inválido: " + r.erro);
+  const reais = (c) => (c / 100).toFixed(2).replace(".", ",");
+  const itens = D.itens.map((d) => `<li data-revela><h3>${h(d.titulo)}</h3><p>${h(d.texto)}</p></li>`).join("");
+  return `<section class="secao secao-clara" id="custo" aria-labelledby="t-dores">
+  <div class="caixa dores">
+    <div>
+      <p class="sobretitulo">O problema</p>
+      <h2 id="t-dores">${h(D.titulo)}</h2>
+      <ul class="dores-lista">${itens}</ul>
+    </div>
+    <form class="calc" data-calc aria-labelledby="t-calc" novalidate>
+      <h3 id="t-calc">${h(K.titulo)}</h3>
+      <div class="calc-campos">
+        <label>Pessoas que mexem em planilha<input name="pessoas" inputmode="numeric" autocomplete="off" value="${p.pessoas}" aria-describedby="calc-nota"></label>
+        <label>Horas por semana, cada uma<input name="horas" inputmode="numeric" autocomplete="off" value="${p.horasSemana}"></label>
+        <label>Custo da hora (R$)<input name="custo" inputmode="decimal" autocomplete="off" value="${reais(p.custoHoraCentavos)}"></label>
+      </div>
+      <output class="calc-saida" data-calc-saida aria-live="polite"><p class="calc-rotulo">Por mês</p><p class="calc-valor" data-calc-mensal>${h(formatarReais(r.mensalCentavos))}</p><p class="calc-linha">${h(formatarReais(r.anualCentavos))} por ano · cerca de ${r.horasMes} horas por mês</p></output>
+      <p class="calc-nota" id="calc-nota">${h(K.nota)}</p>
+      <div class="calc-acao">${botaoContato("calculadora", { rotulo: "Quero tirar a empresa da planilha" })}</div>
+    </form>
   </div>
 </section>`;
 }
@@ -404,17 +436,13 @@ ${cabecalho()}
   <div class="caixa hero-grade">
     <div class="hero-texto">
       <p class="sobretitulo sobretitulo-escuro">${h(MARCA.nome)} · ${h(MARCA.grupo)}</p>
-      <h1 id="t-hero">Sistemas sob medida para empresas que já não cabem em planilha.</h1>
-      <p class="hero-sub">Gestão, CRM, BI, PDV e e-commerce construídos a partir do processo real da sua empresa, por quem nasceu dentro de um escritório contábil e entende de números antes de escrever código.</p>
+      <h1 id="t-hero">${h(C.HERO.h1)}</h1>
+      <p class="hero-sub">${h(C.HERO.sub)}</p>
       <div class="hero-acoes">
         ${botaoContato("hero")}
         <a class="btn btn-fantasma" href="#metodo" data-evento="cta_secundario" data-origem="hero"><span>Ver como trabalhamos</span>${ICONE_SETA}</a>
       </div>
-      <ul class="hero-provas">
-        <li>Diagnóstico sem custo</li>
-        <li>Proposta por escrito</li>
-        <li>Mensalidade só conta na virada</li>
-      </ul>
+      <ul class="hero-provas">${C.HERO.provas.map((x) => `<li>${h(x)}</li>`).join("")}</ul>
     </div>
     ${heroPainel()}
   </div>
@@ -422,6 +450,7 @@ ${cabecalho()}
     ${SERVICOS.map((s) => `<a href="#servico-${h(s.id)}">${h(s.nome)}</a>`).join("")}
   </div>
 </section>
+${secaoDores()}
 ${secaoCases()}
 ${secaoQuemSomos()}
 ${secaoMetodo()}
@@ -598,6 +627,7 @@ export function construir() {
   cpSync(join(RAIZ, "public"), DIST, { recursive: true });
   writeFileSync(join(DIST, "assets", "estilo.css"), css);
   writeFileSync(join(DIST, "assets", "site.js"), js);
+  writeFileSync(join(DIST, "assets", "calculadora.js"), calcJs);
   for (const p of PAGINAS) writeFileSync(join(DIST, p.arquivo), p.gerar());
   writeFileSync(join(DIST, "404.html"), pagina404());
   writeFileSync(join(DIST, "robots.txt"), robots);

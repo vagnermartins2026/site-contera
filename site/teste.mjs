@@ -9,6 +9,7 @@ import { fileURLToPath } from "node:url";
 import { createRequire } from "node:module";
 import * as C from "./marca.config.mjs";
 import { construir } from "./build.mjs";
+import { custoPlanilha, formatarReais, lerReais, lerInteiro } from "./src/calculadora.js";
 
 const RAIZ = dirname(fileURLToPath(import.meta.url));
 const DIST = join(RAIZ, "dist");
@@ -27,7 +28,7 @@ const decod = (s) => s.replace(/&amp;/g, "&").replace(/&quot;/g, '"').replace(/&
 
 // 1. arquivos obrigatórios
 for (const f of [...PAGINAS, "robots.txt", "sitemap.xml", "llms.txt", "_headers", "og.png", "favicon.ico", "favicon.svg",
-  "icone-192.png", "icone-512.png", "apple-touch-icon.png", "assets/estilo.css", "assets/site.js",
+  "icone-192.png", "icone-512.png", "apple-touch-icon.png", "assets/estilo.css", "assets/site.js", "assets/calculadora.js",
   "marca/contera-escuro.svg", "marca/monograma.svg", "fonts/Geist-Bold.woff2", "fonts/inter-latin-400-normal.woff2"])
   conferir(existsSync(join(DIST, f)), `arquivo ausente em dist: ${f}`);
 
@@ -123,11 +124,27 @@ for (const [fg, bg, nome] of [
 
 // 9. peso da página inicial (orçamento 600 KB)
 const pesoDe = (f) => statSync(join(DIST, f)).size;
-const peso = ["index.html", "assets/estilo.css", "assets/site.js", "marca/contera-escuro.svg", "marca/monograma.svg",
+const peso = ["index.html", "assets/estilo.css", "assets/site.js", "assets/calculadora.js", "marca/contera-escuro.svg", "marca/monograma.svg",
   "fonts/Geist-Bold.woff2", "fonts/Geist-SemiBold.woff2", "fonts/inter-latin-400-normal.woff2", "fonts/inter-latin-600-normal.woff2"]
   .reduce((s, f) => s + pesoDe(f), 0);
 conferir(peso <= 600 * 1024, `página inicial pesa ${(peso / 1024).toFixed(0)} KB (orçamento 600 KB)`);
 conferir(pesoDe("og.png") <= 300 * 1024, "og.png acima de 300 KB");
+
+// 9b. calculadora: conta em centavos com valores fixos, entradas inválidas viram mensagem, resultado inicial no HTML
+{
+  const r1 = custoPlanilha({ pessoas: 2, horasSemana: 5, custoHoraCentavos: 2500 });
+  conferir(r1.ok && r1.anualCentavos === 1300000 && r1.mensalCentavos === 108333 && r1.horasMes === 43, `calculadora 2×5×R$25 deu ${JSON.stringify(r1)}`);
+  const r2 = custoPlanilha({ pessoas: 3, horasSemana: 10, custoHoraCentavos: 4050 });
+  conferir(r2.ok && r2.anualCentavos === 6318000 && r2.mensalCentavos === 526500 && r2.horasMes === 130, `calculadora 3×10×R$40,50 deu ${JSON.stringify(r2)}`);
+  conferir(formatarReais(108333) === "R$ 1.083,33" && formatarReais(6318000) === "R$ 63.180,00", `formato BRL errado: ${formatarReais(108333)}`);
+  conferir(lerReais("40,50") === 4050 && lerReais("1.234,56") === 123456 && lerReais("25") === 2500 && Number.isNaN(lerReais("abc")) && Number.isNaN(lerReais("")), "lerReais aceita/recusa errado");
+  conferir(lerInteiro("12") === 12 && Number.isNaN(lerInteiro("1,5")) && Number.isNaN(lerInteiro("")), "lerInteiro aceita/recusa errado");
+  for (const ruim of [{ pessoas: NaN, horasSemana: 5, custoHoraCentavos: 2500 }, { pessoas: 2, horasSemana: 999, custoHoraCentavos: 2500 }, { pessoas: 0, horasSemana: 5, custoHoraCentavos: 2500 }])
+    conferir(custoPlanilha(ruim).ok === false && typeof custoPlanilha(ruim).erro === "string", `calculadora aceitou entrada inválida ${JSON.stringify(ruim)}`);
+  const ini = custoPlanilha(C.CALCULADORA.padrao);
+  conferir(ini.ok && idx.includes(`data-calc-mensal>${formatarReais(ini.mensalCentavos)}<`), "resultado inicial da calculadora não está no HTML");
+  conferir(/class="calc-nota"[^>]*>[^<]*exemplo/i.test(idx), "calculadora sem o aviso de que os valores iniciais são exemplo");
+}
 
 // 10. lançamento
 const tudo = Object.values(html).join("\n") + ler("llms.txt");
@@ -170,6 +187,15 @@ async function noNavegador() {
         const larg = await p.evaluate(() => document.documentElement.scrollWidth);
         conferir(larg <= w, `${caminho} @${w}px: rolagem lateral (${larg}px)`);
         conferir(erros.length === 0, `${caminho} @${w}px: erro no console: ${erros.join(" | ")}`);
+        if (caminho === "/" && (w === 390 || w === 1280)) {
+          await p.fill("[name=pessoas]", "3"); await p.fill("[name=horas]", "10"); await p.fill("[name=custo]", "40,50");
+          const v = await p.textContent("[data-calc-mensal]");
+          conferir(v === "R$ 5.265,00", `@${w}px calculadora no navegador mostrou "${v}" (esperado R$ 5.265,00)`);
+          await p.fill("[name=custo]", "abc");
+          const t = await p.textContent("[data-calc-saida]");
+          conferir(/Preencha/.test(t) && !/NaN|undefined/.test(t), `@${w}px entrada inválida mostrou "${t}"`);
+          await p.reload({ waitUntil: "load" });
+        }
         if (caminho === "/" && w === 390) {
           const vis = await p.evaluate(() => {
             const dentro = (el) => { const r = el.getBoundingClientRect(); return r.top >= 0 && r.bottom <= innerHeight; };

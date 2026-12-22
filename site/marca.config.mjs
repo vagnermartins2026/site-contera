@@ -55,6 +55,29 @@ export const CORES = {
   branco: "#FFFFFF",
 };
 
+export const HERO = {
+  h1: "Sistemas sob medida que tiram a sua empresa da planilha e põem tudo num lugar só.",
+  sub: "Gestão, CRM, BI, PDV e e-commerce desenhados a partir do seu processo real, por quem nasceu dentro de um escritório contábil. Diagnóstico sem custo, implantação parcelada sem juros e mensalidade só a partir da virada.",
+  provas: ["Proposta por escrito", "Seus dados exportáveis em planilha", "Encerra com 30 dias, sem multa"],
+};
+
+// Dores reais de quem ainda opera na planilha — sem número inventado (o número vem da calculadora, com os dados do visitante).
+export const DORES = {
+  titulo: "O que a planilha está custando para a sua empresa.",
+  itens: [
+    { titulo: "A mesma informação digitada duas ou três vezes.", texto: "Venda no caderno, na planilha e no extrato do banco. Cada repetição é tempo da equipe e uma chance a mais de erro." },
+    { titulo: "O número que não fecha.", texto: "Estoque, caixa e vendas que não batem no fim do mês, e ninguém sabe dizer onde a diferença começou." },
+    { titulo: "Tudo depende de uma pessoa.", texto: "Quando quem entende a planilha falta ou sai da empresa, a operação trava junto." },
+  ],
+};
+
+// Calculadora: valores INICIAIS são só um exemplo editável (rotulado na página). A conta está em src/calculadora.js.
+export const CALCULADORA = {
+  titulo: "Quanto custa o tempo gasto em planilha",
+  padrao: { pessoas: 2, horasSemana: 5, custoHoraCentavos: 2500 },
+  nota: "A conta usa só os números que você digitar e mostra o custo do tempo, não uma promessa de economia. Os valores iniciais são um exemplo.",
+};
+
 export const QUEM_SOMOS =
   "A Contera é a área de tecnologia do Grupo Contabilize, em Campinas. Construímos sistemas sob medida (gestão, CRM, BI estratégico, PDV, e-commerce e sites) a partir do processo real de cada empresa. Por nascermos dentro de um escritório contábil, entendemos de gestão, fiscal e números antes de escrever a primeira linha de código, e seguimos por perto depois da entrega.";
 

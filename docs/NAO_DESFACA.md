@@ -7,6 +7,7 @@
 |---|---|---|---|
 | 2026-12-02 | Site estático no repositório, sem builder | Sem crédito de builder, rápido, versionado | conversa de 2026-12-02; `site/` |
 | 2026-12-02 | B2B sob medida, sem preço público | Preço depende do escopo | `site/BACKLOG_DONO.md` D-09 |
+| 2026-12-22 | Pacote de conteúdo aprovado ("Aplicar o pacote"): H1, subtítulo, dores e calculadora | Nota da estrategista abaixo de 75 | commit do pacote |
 | 2026-12-02 | Prova só real (rascunho trava o lançamento) | Regra de prova honesta | `site/teste.mjs` §10 |
 
 ## 2. Configurações que já quebraram produção (não voltar atrás)
@@ -23,6 +24,7 @@
 | Rodapé com razão social da Contabilize Campinas | É a empresa que emite as propostas hoje | D-11 |
 | `contera-escuro.svg` é a logo oficial clara com o texto em #F8FAFC | Versão da assinatura oficial para fundo escuro, sem tagline (a oficial escura tem tagline ilegível no topo) | `site/public/marca/` |
 | A estrategista aponta "botão roxo + Inter = cara de template" (C5.2/C5.3) | Voltage #4F46E5 e Inter + Geist são a identidade OFICIAL da Contera (mesmas das propostas); não trocar sem decisão do dono | skill contrato-e-proposta-contera, "Identidade visual" |
+| Calculadora começa com 2 pessoas × 5 h × R$ 25 | Exemplo editável, rotulado na página; não é número de cliente nem promessa | `CALCULADORA.padrao` + teste 9b |
 | A estrategista lê "R$ 8.420,00" como preço (C4.2) | São dados fictícios da tela ilustrativa do topo; o site não tem preço público (D-09) | scorecard 2026-12-22 |
 | Não existe `ct_v2_*.svg` | Os arquivos `ct_v2_*` da skill contera-dev são de outra marca ("Contabilize Tudo") — não usar | conferido em 2026-12-02 |
 

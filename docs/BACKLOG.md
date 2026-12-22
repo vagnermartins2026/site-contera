@@ -12,5 +12,6 @@
 | T-06 | Aplicar textos legais revisados; `legaisRevisados: true` | bloqueado | D-06 | sobe a versão |
 | T-07 | Domínio `contera.com.br` + `www` (redireciona) + preservar MX do e-mail + remover `SITE_URL` do Pages | bloqueado | D-07 | conferir HTTPS |
 | T-08 | Lançamento: `indexar:true`, portão `--lancamento`, Search Console, sitemap | bloqueado | D-08 | |
+| T-11 | Pacote de conteúdo: H1 com ganho, subtítulo concreto, bloco de dores e calculadora do custo da planilha (conta testada) | feito | — | 2026-12-22, aprovado pelo dono |
 | T-09 | Vídeo curto do produto (telas fictícias) no hero ou seção própria | aberto | decisão do dono | opcional; ≤ 2,5 MB |
 | T-10 | Páginas por serviço (ERP, CRM, PDV…) para busca orgânica | aberto | após lançamento | uma página por busca real |

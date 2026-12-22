@@ -180,6 +180,32 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .case-num span { color: var(--ardosia); font-size: 1rem; }
 @media (max-width: 760px) { .cases { grid-template-columns: minmax(0, 1fr); } }
 
+/* dores + calculadora */
+.dores { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(32px, 6vw, 80px); align-items: start; }
+.dores h2 { font-size: clamp(1.875rem, 1.3rem + 2.4vw, 3rem); }
+.dores-lista { margin-top: 36px; display: grid; gap: 0; border-top: 1px solid var(--fio); }
+.dores-lista li { padding: 22px 0; border-bottom: 1px solid var(--fio); }
+.dores-lista h3 { font-size: 1.25rem; margin-bottom: 6px; }
+.dores-lista p { color: var(--ardosia); }
+.calc { background: var(--obsidian); color: var(--frost); border-radius: var(--raio); padding: clamp(24px, 3.5vw, 40px); position: sticky; top: calc(var(--topo-h) + 24px); }
+.calc h3 { font-size: 1.5rem; margin-bottom: 22px; }
+.calc-campos { display: grid; gap: 14px; }
+.calc label { display: grid; gap: 6px; font-size: 1rem; color: #CBD5E1; }
+.calc input { font: 600 1.125rem/1.2 var(--corpo); color: var(--frost); background: var(--carbon); border: 1px solid var(--carbon-fio); border-radius: 10px; padding: 12px 14px; min-height: 48px; width: 100%; }
+.calc input:focus-visible { outline: 2px solid var(--voltage-claro); outline-offset: 2px; border-color: var(--voltage-claro); }
+.calc-saida { display: block; margin-top: 24px; padding-top: 20px; border-top: 1px solid var(--carbon-fio); min-height: 118px; }
+.calc-rotulo { font-size: .875rem; color: var(--mist); text-transform: uppercase; letter-spacing: .08em; font-weight: 600; }
+.calc-valor { font-family: var(--display); font-weight: 700; font-size: clamp(2.25rem, 1.6rem + 2.4vw, 3.25rem); letter-spacing: -0.03em; line-height: 1.1; color: var(--frost); font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.calc-linha { color: #CBD5E1; margin-top: 4px; }
+.calc-erro { color: #FCD34D; font-weight: 600; }
+.calc-nota { font-size: .875rem; color: var(--mist); margin-top: 16px; }
+.calc-acao { margin-top: 22px; }
+.calc-acao .btn { width: 100%; }
+@media (max-width: 900px) {
+  .dores { grid-template-columns: minmax(0, 1fr); }
+  .calc { position: static; }
+}
+
 /* origem */
 .origem { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: clamp(32px, 6vw, 96px); align-items: start; }
 .origem h2 { font-size: clamp(2rem, 1.3rem + 2.8vw, 3.25rem); }
