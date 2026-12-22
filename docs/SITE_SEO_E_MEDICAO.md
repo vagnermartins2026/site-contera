@@ -15,3 +15,14 @@
 ## Medição
 - **Nenhuma hoje.** Sem cookie, sem pixel, sem Google Analytics. Os cliques em botões ficam só numa fila local
   (`window.conteraEventos`), que não sai do navegador. Ligar medição sem cookie = D-05.
+
+## Nota da estrategista de sites (prévia publicada)
+| Data | Nota | O que mudou |
+|---|---|---|
+| 2026-12-22 | 72,7 · Mediano (zero bloqueios) | 1ª medição completa (automática + 13 critérios visuais com evidência) |
+| 2026-12-22 | 74,7 · Mediano (zero bloqueios) | texto base 16 px, alt em todas as imagens, logos no tamanho exibido · LCP 0,8 s · 157 KB |
+
+Falta para ≥ 75 (meta 90): WhatsApp com mensagem (D-01, +4) · prova social real (D-02/D-03, +4) · tela real de sistema
+com dados fictícios no topo (D-12, +3) · H1 com ganho e subtítulo concreto (+2,5) · calculadora do custo da planilha (+2) ·
+bloco de dores/custo da inação (+1). C8.4 (robots bloqueado) é de propósito até o lançamento.
+Evidências locais (fora do Git): `evidencias/site-contera.pages.dev/`.

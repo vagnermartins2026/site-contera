@@ -18,7 +18,7 @@
 
 ### Próximos passos (por prioridade)
 1. Quando o dono responder D-01 (WhatsApp): preencher `CONTATO.whatsapp`, rodar o teste, commit.
-2. Rodar a estrategista de sites na prévia (`nasce-certo.md` §10) e corrigir a Onda 1.
+2. Estrategista rodada: 74,7 (zero bloqueios). Próximo: pacote de conteúdo proposto ao dono (H1 com ganho, subtítulo concreto, bloco de dores + calculadora do custo da planilha) — aplicar SÓ com o "aprovado". Ver `docs/SITE_SEO_E_MEDICAO.md`.
 3. D-02/D-03: trocar os rascunhos de cases e depoimentos pelos dados reais (com autorização).
 4. D-06: aplicar textos legais revisados, zerar marcas, `legaisRevisados: true`.
 5. D-07 → D-08: domínio e lançamento — NUNCA ligar `indexar:true` sem a frase "pode lançar".
