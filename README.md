@@ -16,8 +16,8 @@ Gerador estático sem dependências: tudo (textos, contato, compromissos, cases,
 
 ## Publicação (Cloudflare Pages)
 
-Projeto ligado a este repositório no GitHub · comando de build `node site/build.mjs` · pasta de saída `site/dist` ·
-raiz do projeto `/`. Passo a passo no `site/BACKLOG_DONO.md` (D-04).
+Projeto `site-contera` (prévia: https://site-contera.pages.dev), ligado a este repositório · build `node site/build.mjs` ·
+saída `site/dist` · Node 20 · variável `SITE_URL` aponta canonical e imagens para a prévia até o domínio oficial.
 
 ## Onde está cada coisa
 

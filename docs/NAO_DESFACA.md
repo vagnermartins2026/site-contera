@@ -27,4 +27,5 @@
 ## 4. Mudanças aplicadas fora do repositório (painel, DNS)
 | Data | O quê | Onde | Versão |
 |---|---|---|---|
-| — | nada ainda | — | — |
+| 2026-12-22 | Projeto Pages `site-contera` criado pela API (build `node site/build.mjs`, saída `site/dist`, Node 20, prévias de outros ramos desligadas, variável `SITE_URL=https://site-contera.pages.dev/`) | Cloudflare Pages | commit da prévia |
+| 2026-12-22 | Ao ligar o domínio oficial: REMOVER a variável `SITE_URL` (senão canonical e og:image continuam apontando para pages.dev) | Cloudflare Pages | D-07 |

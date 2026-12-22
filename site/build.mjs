@@ -11,7 +11,8 @@ const DIST = join(RAIZ, "dist");
 const { CHAVES, MARCA, EMPRESA, CONTATO, SERVICOS, METODO, COMPROMISSOS, SUPORTE, CASES, DEPOIMENTOS, FAQ } = C;
 
 const argUrl = process.argv.indexOf("--url");
-const BASE = argUrl > -1 ? process.argv[argUrl + 1].replace(/\/?$/, "/") : MARCA.site;
+// Endereço base: --url na linha de comando > SITE_URL (variável do Cloudflare Pages na prévia) > domínio oficial.
+const BASE = (argUrl > -1 ? process.argv[argUrl + 1] : process.env.SITE_URL || MARCA.site).replace(/\/?$/, "/");
 
 // ---------- utilidades ----------
 const h = (s) =>
