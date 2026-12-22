@@ -22,7 +22,8 @@
 | 2026-12-22 | 72,7 · Mediano (zero bloqueios) | 1ª medição completa (automática + 13 critérios visuais com evidência) |
 | 2026-12-22 | 74,7 · Mediano (zero bloqueios) | texto base 16 px, alt em todas as imagens, logos no tamanho exibido · LCP 0,8 s · 157 KB |
 | 2026-12-22 | **82,0 · Forte** (zero bloqueios) | pacote de conteúdo: H1 com ganho, subtítulo concreto, bloco de dores, calculadora |
+| 2026-12-22 | **86,4 · Forte** (zero bloqueios) | WhatsApp 5519982147840 com mensagem pronta + horário de resposta abaixo do botão do topo |
 
-Falta para a meta 90: WhatsApp com mensagem (D-01, +4) · prova social real (D-02/D-03, +4) · tela real de sistema com dados
+Falta para a meta 90: prova social real (D-02/D-03, +4) · tela real de sistema com dados
 fictícios no topo (D-12, +3). C8.4 (robots bloqueado) é de propósito até o lançamento; C5.2/C5.3 são a identidade oficial.
 Evidências locais (fora do Git): `evidencias/site-contera.pages.dev/`.
