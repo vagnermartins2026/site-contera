@@ -5,7 +5,7 @@
 | ID | O quê | Status | Depende de | Observação |
 |---|---|---|---|---|
 | T-01 | Gerador estático, config única, portão de testes, páginas legais (rascunho), 404, SEO, `_headers` | feito | — | 2026-12-02 |
-| T-02 | Preencher WhatsApp e conferir link `wa.me` | bloqueado | D-01 | troca automática dos botões |
+| T-02 | Preencher WhatsApp e conferir link `wa.me` | feito | — | 2026-12-22 |
 | T-03 | Prévia no ar + nota da `estrategista-de-sites` (zero bloqueio, ≥ 75) | em andamento | — | corrigir a Onda 1 antes de lançar |
 | T-04 | Trocar rascunhos de cases e depoimentos por dados reais | bloqueado | D-02, D-03 | autorização escrita |
 | T-05 | Medição sem cookie (Cloudflare Web Analytics) + atualizar Privacidade | bloqueado | D-05 | sem banner de cookies |

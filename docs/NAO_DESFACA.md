@@ -19,7 +19,6 @@
 ## 3. Divergências conhecidas (parece erro, mas é assim de propósito)
 | O que parece errado | Por que está assim | Evidência |
 |---|---|---|
-| Botões dizem "por e-mail" e não WhatsApp | Número do WhatsApp ainda não informado; troca sozinho quando `CONTATO.whatsapp` for preenchido | D-01 |
 | Google não acha o site / nota de SEO baixa na prévia | `indexar:false` de propósito (meta noindex + X-Robots-Tag + robots Disallow) | D-08 |
 | Rodapé com razão social da Contabilize Campinas | É a empresa que emite as propostas hoje | D-11 |
 | `contera-escuro.svg` é a logo oficial clara com o texto em #F8FAFC | Versão da assinatura oficial para fundo escuro, sem tagline (a oficial escura tem tagline ilegível no topo) | `site/public/marca/` |

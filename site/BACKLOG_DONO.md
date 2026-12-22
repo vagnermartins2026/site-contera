@@ -6,7 +6,6 @@
 ## O que está esperando você (por prioridade)
 | Código | O quê | Por que depende de você | Se ficar parado | Ação recomendada | Passo a passo |
 |---|---|---|---|---|---|
-| D-01 | Número do WhatsApp comercial | Só você sabe qual número atende | Os botões abrem e-mail em vez do WhatsApp (converte menos) | Mandar o número que responde em horário comercial | Responda `D-01 55DDDNÚMERO` (ex.: `D-01 5519999999999`). Eu troco na config, testo e o botão passa a abrir o WhatsApp com mensagem pronta |
 | D-02 | 2 a 4 cases reais | Nome e número só com autorização do cliente | A seção Cases mostra "Exemplo de layout" e o lançamento fica travado | Começar por 2 cases com número (R$, horas ou % economizados) | Para cada um: cliente (ou tipo de negócio, se não autorizar o nome) · segmento e cidade · o que travava antes · o que a Contera construiu · 1 número de resultado e o que ele mede · autorização escrita (e-mail serve) |
 | D-03 | 1 a 3 depoimentos | Frase do cliente, com autorização | Seção "Quem usa" fica como exemplo; dá para remover se preferir | Pedir 1 frase curta a 2 clientes satisfeitos | Mande: frase · nome · cargo · empresa · "autorizado em <data>". Se preferir lançar sem, responda `D-03 remover` |
 | D-12 | Prints de 1 sistema real com dados fictícios | Só você escolhe qual sistema mostrar e autoriza | O topo segue com tela ilustrativa (−3 pts na nota) | Mandar 2-3 prints (painel, venda, relatório) de um sistema com loja fictícia | Responda `D-12` com os prints ou o nome do sistema e eu gravo as telas na base de demonstração, nunca com dado de cliente |
@@ -42,5 +41,6 @@
 | 2026-12-02 | — | Construir direto no repositório (sem Lovable/v0) | Gerador estático em `site/` |
 | 2026-12-02 | — | Tipo: fábrica de sistemas B2B, sem preço público | Estrutura de cases, método, serviços, compromissos e FAQ |
 | 2026-12-02 | — | Ação principal: WhatsApp | Botões prontos; usam e-mail até o número chegar (D-01) |
+| 2026-12-22 | D-01 | WhatsApp 5519982147840 | Na config; todos os botões abrem o WhatsApp com mensagem pronta; horário escrito abaixo do botão do topo |
 | 2026-12-22 | D-04 | "Criar a prévia" | Projeto `site-contera` no Cloudflare Pages ligado ao GitHub (ramo `claude/eager-faraday-7dhm3v`), endereço https://site-contera.pages.dev |
 | 2026-12-02 | — | Provas: cases com nome, cases sem nome e depoimentos | Moldes marcados como rascunho até os dados chegarem (D-02, D-03) |

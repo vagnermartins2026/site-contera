@@ -38,7 +38,7 @@ export const EMPRESA = {
 };
 
 export const CONTATO = {
-  whatsapp: "", // D-01: só dígitos com DDI, ex.: "5519999999999". Vazio = botões abrem e-mail.
+  whatsapp: "5519982147840", // D-01 (2026-12-22): número comercial informado pelo dono. Vazio = botões abrem e-mail.
   mensagem: "Olá! Vim pelo site da Contera e quero um diagnóstico para um sistema sob medida. Minha empresa: ",
   horario: "dias úteis, em horário comercial",
 };

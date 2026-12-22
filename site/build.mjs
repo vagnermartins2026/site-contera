@@ -442,6 +442,7 @@ ${cabecalho()}
         ${botaoContato("hero")}
         <a class="btn btn-fantasma" href="#metodo" data-evento="cta_secundario" data-origem="hero"><span>Ver como trabalhamos</span>${ICONE_SETA}</a>
       </div>
+      ${CONTATO.whatsapp ? `<p class="hero-horario">Respondemos no WhatsApp em ${h(CONTATO.horario)}.</p>` : ""}
       <ul class="hero-provas">${C.HERO.provas.map((x) => `<li>${h(x)}</li>`).join("")}</ul>
     </div>
     ${heroPainel()}

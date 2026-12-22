@@ -91,6 +91,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .hero h1 { font-size: clamp(2.25rem, 1.4rem + 3.2vw, 3.75rem); margin: 18px 0 22px; }
 .hero-sub { font-size: clamp(1.0625rem, 1rem + .3vw, 1.25rem); color: #CBD5E1; max-width: 38em; }
 .hero-acoes { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
+.hero-horario { margin-top: 14px; color: var(--mist); font-size: 1rem; }
 .hero-provas { display: flex; flex-wrap: wrap; gap: 8px 22px; margin-top: 28px; color: var(--mist); font-size: 1rem; }
 .hero-provas li { display: flex; align-items: center; gap: 8px; }
 .hero-provas li::before { content: ""; width: 7px; height: 7px; background: var(--voltage-claro); border-radius: 2px; flex: none; }
