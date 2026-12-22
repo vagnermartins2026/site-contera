@@ -314,7 +314,7 @@ function secaoFaq() {
 function secaoFinal() {
   return `<section class="secao secao-escura final" id="contato" aria-labelledby="t-final">
   <div class="caixa final-caixa">
-    <img class="final-mono" src="/marca/monograma.svg" alt="" width="64" height="81" loading="lazy">
+    <img class="final-mono" src="/marca/monograma.svg" alt="Monograma da Contera" width="64" height="81" loading="lazy">
     <h2 id="t-final">Vamos construir isso juntos?</h2>
     <p>Conte como a sua empresa trabalha hoje. Na conversa de diagnóstico você já sai sabendo o que dá para resolver com um sistema, e o que não precisa.</p>
     <div class="final-acoes">${botaoContato("final")}<a class="btn btn-fantasma" href="mailto:${h(EMPRESA.email)}" data-evento="cta_email" data-origem="final">${ICONE_EMAIL}<span>${h(EMPRESA.email)}</span></a></div>
@@ -519,7 +519,7 @@ function pagina404() {
 ${cabecalho({ inicial: false })}
 <main id="conteudo" class="legal">
   <div class="caixa caixa-texto erro404">
-    <img src="/marca/monograma.svg" alt="" width="56" height="71">
+    <img src="/marca/monograma.svg" alt="Monograma da Contera" width="56" height="71">
     <h1>Esta página não existe.</h1>
     <p>O link pode estar errado ou a página mudou de lugar.</p>
     <p><a class="btn btn-primario" href="/">Voltar para o início</a></p>

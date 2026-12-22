@@ -22,6 +22,8 @@
 | Google não acha o site / nota de SEO baixa na prévia | `indexar:false` de propósito (meta noindex + X-Robots-Tag + robots Disallow) | D-08 |
 | Rodapé com razão social da Contabilize Campinas | É a empresa que emite as propostas hoje | D-11 |
 | `contera-escuro.svg` é a logo oficial clara com o texto em #F8FAFC | Versão da assinatura oficial para fundo escuro, sem tagline (a oficial escura tem tagline ilegível no topo) | `site/public/marca/` |
+| A estrategista aponta "botão roxo + Inter = cara de template" (C5.2/C5.3) | Voltage #4F46E5 e Inter + Geist são a identidade OFICIAL da Contera (mesmas das propostas); não trocar sem decisão do dono | skill contrato-e-proposta-contera, "Identidade visual" |
+| A estrategista lê "R$ 8.420,00" como preço (C4.2) | São dados fictícios da tela ilustrativa do topo; o site não tem preço público (D-09) | scorecard 2026-12-22 |
 | Não existe `ct_v2_*.svg` | Os arquivos `ct_v2_*` da skill contera-dev são de outra marca ("Contabilize Tudo") — não usar | conferido em 2026-12-02 |
 
 ## 4. Mudanças aplicadas fora do repositório (painel, DNS)
