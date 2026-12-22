@@ -18,7 +18,7 @@
 
 ### Próximos passos (por prioridade)
 1. Quando o dono responder D-01 (WhatsApp): preencher `CONTATO.whatsapp`, rodar o teste, commit.
-2. Estrategista rodada: 74,7 (zero bloqueios). Pacote de conteúdo APLICADO em 2026-12-22 (H1, subtítulo, dores, calculadora). Próximo: dados do dono (D-01, D-02, D-03, D-12). Ver `docs/SITE_SEO_E_MEDICAO.md`.
+2. Estrategista rodada: 74,7 (zero bloqueios). Pacote de conteúdo APLICADO em 2026-12-22 → nota 82,0 Forte, zero bloqueios (H1, subtítulo, dores, calculadora). Próximo: dados do dono (D-01, D-02, D-03, D-12). Ver `docs/SITE_SEO_E_MEDICAO.md`.
 3. D-02/D-03: trocar os rascunhos de cases e depoimentos pelos dados reais (com autorização).
 4. D-06: aplicar textos legais revisados, zerar marcas, `legaisRevisados: true`.
 5. D-07 → D-08: domínio e lançamento — NUNCA ligar `indexar:true` sem a frase "pode lançar".
