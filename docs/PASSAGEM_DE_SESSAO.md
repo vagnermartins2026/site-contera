@@ -20,7 +20,7 @@
 3. Nunca ligar `indexar:true` sem "D-08 pode lançar".
 
 ### Agendamentos desta conversa
-- "Verificação das 05:15 – Site da Contera" (trig_017TxJ7BbH9BuPWutgVVXcEp), uma vez, 30/12/2026 05:15 Brasília, volta para esta conversa.
+- Nenhum. A "Verificação das 05:15" foi CANCELADA pelo dono em 30/12 (não recriar).
 
 ### Como acessar e publicar (sem senha)
 - Repositório `site-contera` · build `node site/build.mjs` · saída `site/dist` · Pages `site-contera` (variável `SITE_URL` só na prévia; remover ao ligar o domínio).
