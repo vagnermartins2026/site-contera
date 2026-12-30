@@ -25,6 +25,8 @@
 | A estrategista aponta "botão roxo + Inter = cara de template" (C5.2/C5.3) | Voltage #4F46E5 e Inter + Geist são a identidade OFICIAL da Contera (mesmas das propostas); não trocar sem decisão do dono | skill contrato-e-proposta-contera, "Identidade visual" |
 | Calculadora começa com 2 pessoas × 5 h × R$ 25 | Exemplo editável, rotulado na página; não é número de cliente nem promessa | `CALCULADORA.padrao` + teste 9b |
 | A estrategista lê "R$ 8.420,00" como preço (C4.2) | São dados fictícios da tela ilustrativa do topo; o site não tem preço público (D-09) | scorecard 2026-12-22 |
+| Commits no GitHub com `[CF-Pages-Skip]` e a prévia não mudou | De propósito: salva o trabalho sem publicar enquanto o dono não diz "pode publicar" (regra de 30/12) | Cloudflare Pages ignora builds com essa marca |
+| `contato@contera.com.br` aparece no site mas não recebe | Domínio sem MX em 30/12; decisão do dono (D-13) | DNS público |
 | Não existe `ct_v2_*.svg` | Os arquivos `ct_v2_*` da skill contera-dev são de outra marca ("Contabilize Tudo") — não usar | conferido em 2026-12-02 |
 
 ## 4. Mudanças aplicadas fora do repositório (painel, DNS)

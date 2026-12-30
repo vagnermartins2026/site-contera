@@ -14,6 +14,7 @@
 export const CHAVES = {
   indexar: false, // prévia escondida do Google em 3 camadas (meta, X-Robots-Tag, robots.txt). Lançar = D-08.
   legaisRevisados: false, // Termos/Privacidade ainda são rascunho com marcas [PREENCHER] (D-06).
+  medicao: false, // D-05: medição de visitas SEM cookie (Cloudflare Web Analytics, injetada pelo Pages). Liga só com "D-05 ok".
 };
 
 export const MARCA = {
@@ -76,6 +77,22 @@ export const CALCULADORA = {
   titulo: "Quanto custa o tempo gasto em planilha",
   padrao: { pessoas: 2, horasSemana: 5, custoHoraCentavos: 2500 },
   nota: "A conta usa só os números que você digitar e mostra o custo do tempo, não uma promessa de economia. Os valores iniciais são um exemplo.",
+};
+
+// Comparativo honesto (C10.2 da estrategista): mostra também o que a planilha e o sistema pronto têm de bom.
+// Sobre "sistema pronto" só frases gerais ("em geral", "depende"), nunca afirmação sobre uma empresa específica.
+export const COMPARATIVO = {
+  titulo: "Planilha, sistema pronto ou sob medida: o que muda na prática.",
+  colunas: ["Planilha", "Sistema pronto", "Sob medida Contera"],
+  linhas: [
+    { item: "Jeito de trabalhar", valores: ["Cada pessoa faz do seu jeito", "Em geral, a empresa se adapta ao sistema", "Desenhado a partir do seu processo real"] },
+    { item: "Informação num lugar só", valores: ["Arquivos espalhados e digitados de novo", "Sim, no que o sistema já prevê", "Sim, incluindo o que é só da sua operação"] },
+    { item: "Pequenos ajustes", valores: ["Alguém da equipe refaz à mão", "Depende do que a fornecedora oferece", "Incluídos na mensalidade"] },
+    { item: "Seus dados", valores: ["Ficam com você, sem controle de quem vê", "Depende do contrato de cada fornecedora", "Exportáveis em planilha; entregues se encerrar"] },
+    { item: "Investimento inicial", valores: ["Quase nenhum; o custo é o tempo da equipe", "Em geral, baixo: assinatura mensal", "Implantação parcelada sem juros e mensalidade"] },
+    { item: "Para começar", valores: ["Na hora", "Em geral, em poucos dias", "Prazo estimado escrito na proposta"] },
+  ],
+  nota: "Cada opção serve a um momento da empresa. Se a planilha ou um sistema pronto resolverem o seu caso, dizemos isso no diagnóstico.",
 };
 
 export const QUEM_SOMOS =

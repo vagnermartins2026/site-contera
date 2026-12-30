@@ -206,6 +206,30 @@ function secaoDores() {
 </section>`;
 }
 
+function secaoComparativo() {
+  const K = C.COMPARATIVO;
+  const cab = K.colunas.map((c, i) => `<th scope="col"${i === K.colunas.length - 1 ? ' class="comp-nos"' : ""}>${h(c)}</th>`).join("");
+  const linhas = K.linhas
+    .map((l) => `<tr><th scope="row">${h(l.item)}</th>${l.valores.map((v, i) => `<td data-rotulo="${h(K.colunas[i])}"${i === K.colunas.length - 1 ? ' class="comp-nos"' : ""}>${h(v)}</td>`).join("")}</tr>`)
+    .join("");
+  return `<section class="secao secao-clara" id="comparativo" aria-labelledby="t-comp">
+  <div class="caixa">
+    <div class="secao-cab">
+      <p class="sobretitulo">Comparativo</p>
+      <h2 id="t-comp">${h(K.titulo)}</h2>
+    </div>
+    <div class="comp" data-revela>
+      <table class="comp-tabela">
+        <caption class="sr-only">${h(K.titulo)}</caption>
+        <thead><tr><td></td>${cab}</tr></thead>
+        <tbody>${linhas}</tbody>
+      </table>
+    </div>
+    <p class="comp-nota">${h(K.nota)}</p>
+  </div>
+</section>`;
+}
+
 function secaoQuemSomos() {
   return `<section class="secao secao-escura secao-origem" aria-labelledby="t-origem">
   <div class="caixa origem">
@@ -456,6 +480,7 @@ ${secaoCases()}
 ${secaoQuemSomos()}
 ${secaoMetodo()}
 ${secaoServicos()}
+${secaoComparativo()}
 ${secaoCompromissos()}
 ${secaoDepoimentos()}
 ${secaoInvestimento()}
@@ -528,7 +553,7 @@ const privacidade = () =>
 <h2>2. Encarregado (DPO)</h2>
 <p>[PREENCHER: nome do encarregado] — contato: ${h(EMPRESA.email)}.</p>
 <h2>3. O que o site coleta</h2>
-<p>Este site não tem formulário, cadastro nem login, e não usa cookies de publicidade ou de rastreamento. A hospedagem (Cloudflare) registra dados técnicos de acesso, como endereço IP e navegador, para segurança e funcionamento. [DECIDIR: se for ligada a medição de visitas da Cloudflare, sem cookie, citar aqui.]</p>
+<p>Este site não tem formulário, cadastro nem login, e não usa cookies de publicidade ou de rastreamento. A hospedagem (Cloudflare) registra dados técnicos de acesso, como endereço IP e navegador, para segurança e funcionamento. ${h(textoMedicao(Boolean(C.CHAVES.medicao)))}</p>
 <h2>4. Quando você fala com a gente</h2>
 <p>Se você nos chama por e-mail${CONTATO.whatsapp ? " ou WhatsApp" : ""}, recebemos o que você escolher enviar (nome, empresa, telefone, e-mail e a mensagem). Usamos esses dados só para responder e, se houver interesse, preparar uma proposta. Base legal: procedimentos preliminares a contrato, a seu pedido (art. 7º, V, da LGPD).</p>
 <h2>5. Por quanto tempo guardamos</h2>
@@ -603,8 +628,18 @@ ${CONTATO.whatsapp ? `- WhatsApp: +${CONTATO.whatsapp}\n` : ""}- Atendimento em 
 - ${EMPRESA.razaoSocial} · CNPJ ${EMPRESA.cnpj}
 `;
 
-const CSP =
-  "default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; font-src 'self'; connect-src 'self'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none'";
+// Medição sem cookie (D-05): o Pages injeta o script da Cloudflare; a CSP só libera os 2 endereços quando a chave está ligada.
+export function cspPara(medicao) {
+  const script = medicao ? "'self' https://static.cloudflareinsights.com" : "'self'";
+  const connect = medicao ? "'self' https://cloudflareinsights.com" : "'self'";
+  return `default-src 'self'; img-src 'self' data:; style-src 'self'; script-src ${script}; font-src 'self'; connect-src ${connect}; frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none'`;
+}
+export function textoMedicao(medicao) {
+  return medicao
+    ? "Para saber quantas pessoas visitam o site e quais páginas são vistas, usamos a medição da Cloudflare (Web Analytics), que não grava cookies nem identifica quem visita: os números são contados de forma agregada."
+    : "O site não usa ferramenta de medição de visitas de terceiros.";
+}
+const CSP = cspPara(Boolean(C.CHAVES.medicao));
 
 const headers = `/*
   X-Content-Type-Options: nosniff

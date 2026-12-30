@@ -2,34 +2,30 @@
 
 > A seção RETOMADA fica SEMPRE no topo, datada, escrita para um agente sem memória. Nada de senha, token ou chave aqui.
 
-## RETOMADA — 2026-12-22 (prévia no Cloudflare Pages)
+## RETOMADA — 2026-12-30 (adiantar o backlog sem publicar)
 
 ### Estado
-- **No ar:** prévia em https://site-contera.pages.dev (projeto Pages `site-contera`, publica a cada push no ramo `claude/eager-faraday-7dhm3v`; noindex).
-- **Pronto e não aplicado:** site completo em `site/` no ramo `claude/eager-faraday-7dhm3v`; `node site/teste.mjs` em "tudo certo"
-  (4 páginas × 10 larguras sem rolagem lateral, sem erro no console).
-- **Em andamento:** nada.
-- **Não verificado:** velocidade e HTTPS no ar e a nota da `estrategista-de-sites` (rodar na prévia publicada).
+- **No ar (prévia):** https://site-contera.pages.dev = commit `904352d` (22/12), nota 86,4 Forte, noindex. Conferido em 30/12: todas as páginas 200, 404 certo, cabeçalhos de segurança ok.
+- **Pronto e NÃO publicado** (dono pediu em 30/12: "sem o meu ok, não publique"): comparativo (T-13) e medição sem cookie desligada (T-12).
+  Os commits levam `[CF-Pages-Skip]` na mensagem: ficam salvos no GitHub e a Cloudflare NÃO publica.
+- **Em andamento:** revisão independente do pacote de 30/12 → depois bateria completa e pedido de publicação.
+- **Achado:** contera.com.br sem MX → `contato@` não recebe (D-13).
 
-### Ramos e commits
-| Trabalho | Ramo | Situação |
-|---|---|---|
-| Criação do site + prévia | `claude/eager-faraday-7dhm3v` | no ar como prévia |
+### Como publicar quando o dono disser "Pode publicar a prévia"
+- Disparar um deploy do ramo pela API do Pages (POST `/accounts/<conta>/pages/projects/site-contera/deployments` com `branch=claude/eager-faraday-7dhm3v`) ou fazer o próximo commit SEM a marca. Conferir no ar (páginas 200, `#comparativo`, CSP).
+- Voltar atrás: "Rollback" no Pages para o deploy do `904352d`.
 
 ### Próximos passos (por prioridade)
-1. D-01 FEITO em 2026-12-22 (WhatsApp 5519982147840 na config).
-2. Estrategista rodada: 74,7 (zero bloqueios). Pacote de conteúdo APLICADO em 2026-12-22 → nota 82,0; com o WhatsApp (D-01) → 86,4 Forte, zero bloqueios (H1, subtítulo, dores, calculadora). Próximo: dados do dono (D-02, D-03, D-12). Ver `docs/SITE_SEO_E_MEDICAO.md`.
-3. D-02/D-03: trocar os rascunhos de cases e depoimentos pelos dados reais (com autorização).
-4. D-06: aplicar textos legais revisados, zerar marcas, `legaisRevisados: true`.
-5. D-07 → D-08: domínio e lançamento — NUNCA ligar `indexar:true` sem a frase "pode lançar".
+1. Revisão independente → corrigir → `node site/teste.mjs` completo → commit com `[CF-Pages-Skip]` → pedir "Pode publicar a prévia".
+2. Dono: D-13 (e-mail), D-02/D-03 (cases), D-12 (prints), D-05, D-06, D-07, D-08 — ver `site/BACKLOG_DONO.md`.
+3. Nunca ligar `indexar:true` sem "D-08 pode lançar".
 
-### Decisões que dependem do dono
-Ver `site/BACKLOG_DONO.md` (D-01 a D-11, com ação recomendada e passo a passo).
+### Agendamentos desta conversa
+- "Verificação das 05:15 – Site da Contera" (trig_017TxJ7BbH9BuPWutgVVXcEp), uma vez, 30/12/2026 05:15 Brasília, volta para esta conversa.
 
 ### Como acessar e publicar (sem senha)
-- Repositório `site-contera` · build `node site/build.mjs` · saída `site/dist` · Cloudflare Pages `site-contera` (variável `SITE_URL` só na prévia; remover ao ligar o domínio).
-- `wrangler pages deploy` manual não funciona em sessão na nuvem; a publicação é por push no GitHub.
-- Lembretes agendados a recriar: nenhum.
+- Repositório `site-contera` · build `node site/build.mjs` · saída `site/dist` · Pages `site-contera` (variável `SITE_URL` só na prévia; remover ao ligar o domínio).
+- Credencial da Cloudflare vem pelo proxy da sessão; nada de chave em arquivo.
 
 ### Pedido para abrir a próxima sessão
 "Leia o CLAUDE.md e a seção RETOMADA de docs/PASSAGEM_DE_SESSAO.md no ramo claude/eager-faraday-7dhm3v e continue de forma
@@ -39,4 +35,5 @@ novos continuam esperando a frase do dono."
 ---
 
 ## Histórico (passagens anteriores, da mais nova para a mais antiga)
+- 2026-12-22: prévia criada no Pages, pacote de conteúdo e WhatsApp aplicados (nota 74,7 → 86,4).
 - (primeira sessão)

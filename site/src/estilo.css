@@ -181,6 +181,32 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .case-num span { color: var(--ardosia); font-size: 1rem; }
 @media (max-width: 760px) { .cases { grid-template-columns: minmax(0, 1fr); } }
 
+/* leitura de tela: texto escondido da vista */
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+
+/* comparativo */
+.comp { margin-top: 40px; border: 1px solid var(--fio); border-radius: var(--raio); overflow: hidden; background: var(--branco); }
+.comp-tabela { width: 100%; border-collapse: collapse; table-layout: fixed; }
+.comp-tabela th, .comp-tabela td { padding: 18px 20px; text-align: left; vertical-align: top; border-bottom: 1px solid var(--fio); font-size: 1rem; }
+.comp-tabela tbody tr:last-child th, .comp-tabela tbody tr:last-child td { border-bottom: 0; }
+.comp-tabela thead th { font-family: var(--display); font-size: 1.125rem; color: var(--obsidian); }
+.comp-tabela tbody th { font-weight: 600; color: var(--obsidian); width: 22%; }
+.comp-tabela td { color: var(--ardosia); }
+.comp-tabela .comp-nos { background: #EEF2FF; color: var(--obsidian); font-weight: 600; }
+.comp-tabela thead .comp-nos { color: var(--voltage); }
+.comp-nota { margin-top: 18px; color: var(--ardosia); max-width: 62ch; }
+@media (max-width: 760px) {
+  .comp { border: 0; background: transparent; overflow: visible; }
+  .comp-tabela, .comp-tabela tbody, .comp-tabela tr, .comp-tabela th, .comp-tabela td { display: block; width: 100%; }
+  .comp-tabela thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  .comp-tabela tr { background: var(--branco); border: 1px solid var(--fio); border-radius: var(--raio); margin-bottom: 14px; overflow: hidden; }
+  .comp-tabela tbody th { width: 100%; font-family: var(--display); font-size: 1.125rem; border-bottom: 1px solid var(--fio); }
+  .comp-tabela td { padding: 12px 20px; border-bottom: 1px solid var(--fio); }
+  .comp-tabela td::before { content: attr(data-rotulo); display: block; font-size: .8125rem; font-weight: 600; text-transform: uppercase; letter-spacing: .06em; color: var(--ardosia); margin-bottom: 2px; }
+  .comp-tabela .comp-nos::before { color: var(--voltage); }
+  .comp-tabela tbody tr td:last-child { border-bottom: 0; }
+}
+
 /* dores + calculadora */
 .dores { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(32px, 6vw, 80px); align-items: start; }
 .dores h2 { font-size: clamp(1.875rem, 1.3rem + 2.4vw, 3rem); }

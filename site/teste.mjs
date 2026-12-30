@@ -8,7 +8,7 @@ import { dirname, extname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { createRequire } from "node:module";
 import * as C from "./marca.config.mjs";
-import { construir } from "./build.mjs";
+import { construir, cspPara, textoMedicao } from "./build.mjs";
 import { custoPlanilha, formatarReais, lerReais, lerInteiro } from "./src/calculadora.js";
 
 const RAIZ = dirname(fileURLToPath(import.meta.url));
@@ -119,6 +119,7 @@ for (const [fg, bg, nome] of [
   [K.voltage, K.frost, "accent/claro"], [K.branco, K.voltage, "botão primário"], [K.frost, K.obsidian, "texto/escuro"],
   [K.mist, K.obsidian, "secundário/escuro"], [K.voltageClaro, K.obsidian, "accent/escuro"], [K.mist, K.carbon, "secundário/cartão"],
   [K.voltageClaro, K.carbon, "accent/cartão"], ["#CBD5E1", K.obsidian, "corpo/escuro"], ["#78350F", "#FEF3C7", "faixa de prévia"],
+  [K.obsidian, "#EEF2FF", "comparativo/coluna Contera"], [K.voltage, "#EEF2FF", "comparativo/título Contera"], [K.ardosia, K.branco, "comparativo/células"],
 ])
   conferir(contraste(fg, bg) >= 4.5, `contraste ${nome} ${fg} sobre ${bg} = ${contraste(fg, bg).toFixed(2)} (< 4,5)`);
 
@@ -129,6 +130,27 @@ const peso = ["index.html", "assets/estilo.css", "assets/site.js", "assets/calcu
   .reduce((s, f) => s + pesoDe(f), 0);
 conferir(peso <= 600 * 1024, `página inicial pesa ${(peso / 1024).toFixed(0)} KB (orçamento 600 KB)`);
 conferir(pesoDe("og.png") <= 300 * 1024, "og.png acima de 300 KB");
+
+// 9c. medição sem cookie (D-05): pronta e desligada; CSP e Privacidade acompanham a chave
+{
+  const off = cspPara(false), on = cspPara(true);
+  conferir(!/cloudflareinsights/.test(off), "CSP com medição desligada não pode liberar a Cloudflare Insights");
+  conferir(/script-src 'self' https:\/\/static\.cloudflareinsights\.com;/.test(on) && /connect-src 'self' https:\/\/cloudflareinsights\.com;/.test(on), "CSP com medição ligada não libera os 2 endereços certos");
+  conferir(!/unsafe-inline|unsafe-eval|\*/.test(on), "CSP com medição ligada abriu demais");
+  conferir(headers.includes(cspPara(Boolean(C.CHAVES.medicao))), "_headers não usa a CSP da chave de medição atual");
+  conferir(/não grava cookies/.test(textoMedicao(true)) && !/Cloudflare/.test(textoMedicao(false)), "texto da Privacidade sobre medição errado");
+  conferir(html["privacidade.html"].includes(textoMedicao(Boolean(C.CHAVES.medicao))), "Privacidade não reflete a chave de medição");
+  conferir(!/\[DECIDIR: se for ligada a medição/.test(html["privacidade.html"]), "marca antiga da medição ainda na Privacidade");
+}
+
+// 9d. comparativo: tabela acessível, 3 colunas, cada linha completa, coluna Contera destacada
+{
+  const K2 = C.COMPARATIVO;
+  conferir(K2.colunas.length === 3 && K2.linhas.length >= 4 && K2.linhas.every((l) => l.valores.length === K2.colunas.length && l.valores.every((v) => v.trim())), "COMPARATIVO incompleto");
+  const sec = (idx.match(/<section[^>]*id="comparativo"[\s\S]*?<\/section>/) || [""])[0];
+  conferir(/<caption/.test(sec) && (sec.match(/<th scope="row">/g) || []).length === K2.linhas.length && (sec.match(/<th scope="col"/g) || []).length === 3, "comparativo sem caption ou cabeçalhos de linha/coluna");
+  conferir((sec.match(/<td data-rotulo=/g) || []).length === K2.linhas.length * 3 && (sec.match(/class="comp-nos"/g) || []).length === K2.linhas.length + 1, "comparativo sem rótulos para celular ou sem destaque da coluna Contera");
+}
 
 // 9b. calculadora: conta em centavos com valores fixos, entradas inválidas viram mensagem, resultado inicial no HTML
 {
