@@ -8,7 +8,7 @@
 - **No ar (prévia):** https://site-contera.pages.dev = commit `904352d` (22/12), nota 86,4 Forte, noindex. Conferido em 30/12: todas as páginas 200, 404 certo, cabeçalhos de segurança ok.
 - **Pronto e NÃO publicado** (dono pediu em 30/12: "sem o meu ok, não publique"): comparativo (T-13) e medição sem cookie desligada (T-12).
   Os commits levam `[CF-Pages-Skip]` na mensagem: ficam salvos no GitHub e a Cloudflare NÃO publica.
-- **Em andamento:** revisão independente do pacote de 30/12 → depois bateria completa e pedido de publicação.
+- **Em andamento:** nada. Revisão independente: BLOQUEADO (id repetido) → corrigido → reconferência LIBERADO. Bateria completa: 327 conferências "tudo certo". Esperando "Pode publicar a prévia".
 - **Achado:** contera.com.br sem MX → `contato@` não recebe (D-13).
 
 ### Como publicar quando o dono disser "Pode publicar a prévia"
@@ -16,7 +16,7 @@
 - Voltar atrás: "Rollback" no Pages para o deploy do `904352d`.
 
 ### Próximos passos (por prioridade)
-1. Revisão independente → corrigir → `node site/teste.mjs` completo → commit com `[CF-Pages-Skip]` → pedir "Pode publicar a prévia".
+1. FEITO: revisão, correção, bateria e commit com `[CF-Pages-Skip]`. Falta só a frase "Pode publicar a prévia".
 2. Dono: D-13 (e-mail), D-02/D-03 (cases), D-12 (prints), D-05, D-06, D-07, D-08 — ver `site/BACKLOG_DONO.md`.
 3. Nunca ligar `indexar:true` sem "D-08 pode lançar".
 

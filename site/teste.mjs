@@ -143,13 +143,21 @@ conferir(pesoDe("og.png") <= 300 * 1024, "og.png acima de 300 KB");
   conferir(!/\[DECIDIR: se for ligada a medição/.test(html["privacidade.html"]), "marca antiga da medição ainda na Privacidade");
 }
 
+// 7b. ids únicos em cada página (aria-labelledby e âncoras dependem disso)
+for (const [arq, pag] of Object.entries(html)) {
+  const ids = [...pag.matchAll(/\sid="([^"]+)"/g)].map((m) => m[1]);
+  const rep = ids.filter((x, i) => ids.indexOf(x) !== i);
+  conferir(rep.length === 0, `${arq}: id repetido ${[...new Set(rep)].join(", ")}`);
+  for (const m of pag.matchAll(/aria-labelledby="([^"]+)"/g)) conferir(ids.includes(m[1]), `${arq}: aria-labelledby aponta para id inexistente ${m[1]}`);
+}
+
 // 9d. comparativo: tabela acessível, 3 colunas, cada linha completa, coluna Contera destacada
 {
   const K2 = C.COMPARATIVO;
   conferir(K2.colunas.length === 3 && K2.linhas.length >= 4 && K2.linhas.every((l) => l.valores.length === K2.colunas.length && l.valores.every((v) => v.trim())), "COMPARATIVO incompleto");
   const sec = (idx.match(/<section[^>]*id="comparativo"[\s\S]*?<\/section>/) || [""])[0];
-  conferir(/<caption/.test(sec) && (sec.match(/<th scope="row">/g) || []).length === K2.linhas.length && (sec.match(/<th scope="col"/g) || []).length === 3, "comparativo sem caption ou cabeçalhos de linha/coluna");
-  conferir((sec.match(/<td data-rotulo=/g) || []).length === K2.linhas.length * 3 && (sec.match(/class="comp-nos"/g) || []).length === K2.linhas.length + 1, "comparativo sem rótulos para celular ou sem destaque da coluna Contera");
+  conferir(/<table[^>]*aria-labelledby="t-compara"/.test(sec) && /<h2 id="t-compara">/.test(sec) && (sec.match(/<th scope="row"/g) || []).length === K2.linhas.length && (sec.match(/<th scope="col"/g) || []).length === 3, "comparativo sem nome acessível ou cabeçalhos de linha/coluna");
+  conferir((sec.match(/<td role="cell" data-rotulo=/g) || []).length === K2.linhas.length * 3 && (sec.match(/class="comp-nos"/g) || []).length === K2.linhas.length + 1, "comparativo sem rótulos para celular ou sem destaque da coluna Contera");
 }
 
 // 9b. calculadora: conta em centavos com valores fixos, entradas inválidas viram mensagem, resultado inicial no HTML

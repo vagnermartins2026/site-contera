@@ -87,12 +87,12 @@ export const COMPARATIVO = {
   linhas: [
     { item: "Jeito de trabalhar", valores: ["Cada pessoa faz do seu jeito", "Em geral, a empresa se adapta ao sistema", "Desenhado a partir do seu processo real"] },
     { item: "Informação num lugar só", valores: ["Arquivos espalhados e digitados de novo", "Sim, no que o sistema já prevê", "Sim, incluindo o que é só da sua operação"] },
-    { item: "Pequenos ajustes", valores: ["Alguém da equipe refaz à mão", "Depende do que a fornecedora oferece", "Incluídos na mensalidade"] },
-    { item: "Seus dados", valores: ["Ficam com você, sem controle de quem vê", "Depende do contrato de cada fornecedora", "Exportáveis em planilha; entregues se encerrar"] },
-    { item: "Investimento inicial", valores: ["Quase nenhum; o custo é o tempo da equipe", "Em geral, baixo: assinatura mensal", "Implantação parcelada sem juros e mensalidade"] },
+    { item: "Pequenos ajustes", valores: ["Alguém da equipe refaz à mão", "Depende do que a fornecedora oferece", "No que já existe, incluídos na mensalidade"] },
+    { item: "Seus dados", valores: ["Ficam com você; controlar quem vê e quem mudou é difícil", "Depende do contrato de cada fornecedora", "Exportáveis em planilha; entregues se encerrar"] },
+    { item: "Investimento inicial", valores: ["Quase nenhum; o custo é o tempo da equipe", "Em geral, baixo: assinatura mensal", "Implantação (pode ser parcelada sem juros) e mensalidade só a partir da virada"] },
     { item: "Para começar", valores: ["Na hora", "Em geral, em poucos dias", "Prazo estimado escrito na proposta"] },
   ],
-  nota: "Cada opção serve a um momento da empresa. Se a planilha ou um sistema pronto resolverem o seu caso, dizemos isso no diagnóstico.",
+  nota: "Cada opção serve a um momento da empresa. O diagnóstico sem custo serve para descobrir qual é o seu.",
 };
 
 export const QUEM_SOMOS =

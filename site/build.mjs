@@ -208,21 +208,20 @@ function secaoDores() {
 
 function secaoComparativo() {
   const K = C.COMPARATIVO;
-  const cab = K.colunas.map((c, i) => `<th scope="col"${i === K.colunas.length - 1 ? ' class="comp-nos"' : ""}>${h(c)}</th>`).join("");
+  const cab = K.colunas.map((c, i) => `<th scope="col" role="columnheader"${i === K.colunas.length - 1 ? ' class="comp-nos"' : ""}>${h(c)}</th>`).join("");
   const linhas = K.linhas
-    .map((l) => `<tr><th scope="row">${h(l.item)}</th>${l.valores.map((v, i) => `<td data-rotulo="${h(K.colunas[i])}"${i === K.colunas.length - 1 ? ' class="comp-nos"' : ""}>${h(v)}</td>`).join("")}</tr>`)
+    .map((l) => `<tr role="row"><th scope="row" role="rowheader">${h(l.item)}</th>${l.valores.map((v, i) => `<td role="cell" data-rotulo="${h(K.colunas[i])}"${i === K.colunas.length - 1 ? ' class="comp-nos"' : ""}>${h(v)}</td>`).join("")}</tr>`)
     .join("");
-  return `<section class="secao secao-clara" id="comparativo" aria-labelledby="t-comp">
+  return `<section class="secao secao-clara" id="comparativo" aria-labelledby="t-compara">
   <div class="caixa">
     <div class="secao-cab">
       <p class="sobretitulo">Comparativo</p>
-      <h2 id="t-comp">${h(K.titulo)}</h2>
+      <h2 id="t-compara">${h(K.titulo)}</h2>
     </div>
     <div class="comp" data-revela>
-      <table class="comp-tabela">
-        <caption class="sr-only">${h(K.titulo)}</caption>
-        <thead><tr><td></td>${cab}</tr></thead>
-        <tbody>${linhas}</tbody>
+      <table class="comp-tabela" role="table" aria-labelledby="t-compara">
+        <thead role="rowgroup"><tr role="row"><td role="cell"><span class="sr-only">Critério</span></td>${cab}</tr></thead>
+        <tbody role="rowgroup">${linhas}</tbody>
       </table>
     </div>
     <p class="comp-nota">${h(K.nota)}</p>
@@ -636,7 +635,7 @@ export function cspPara(medicao) {
 }
 export function textoMedicao(medicao) {
   return medicao
-    ? "Para saber quantas pessoas visitam o site e quais páginas são vistas, usamos a medição da Cloudflare (Web Analytics), que não grava cookies nem identifica quem visita: os números são contados de forma agregada."
+    ? "Para saber quantas pessoas visitam o site e quais páginas são vistas, usamos a medição da Cloudflare (Web Analytics), que não grava cookies nem cria perfil de quem visita: os números são contados de forma agregada."
     : "O site não usa ferramenta de medição de visitas de terceiros.";
 }
 const CSP = cspPara(Boolean(C.CHAVES.medicao));

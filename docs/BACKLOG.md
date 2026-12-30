@@ -22,7 +22,7 @@
 ## Separação de 2026-12-30 (conferida no código e no ar)
 | Item | Classe | Prova ou motivo |
 |---|---|---|
-| T-01, T-02, T-03, T-11 | já feito | portão 309 conferências "tudo certo"; prévia 200 em todas as páginas; nota 86,4 |
+| T-01, T-02, T-03, T-11 | já feito | portão 327 conferências "tudo certo"; prévia 200 em todas as páginas; nota 86,4 |
 | T-12, T-13 | feito agora (esperando publicar) | commits com `[CF-Pages-Skip]` (salvos no GitHub, NÃO publicados) |
 | T-04 | depende do dono | D-02/D-03: dado real + autorização escrita |
 | T-05 | depende do dono | D-05 (código já pronto) |
