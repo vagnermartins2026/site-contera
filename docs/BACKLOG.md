@@ -15,15 +15,15 @@
 | T-11 | Pacote de conteúdo: H1 com ganho, subtítulo concreto, bloco de dores e calculadora do custo da planilha (conta testada) | feito | — | 2026-12-22, aprovado pelo dono |
 | T-09 | Vídeo curto do produto (telas fictícias) no hero ou seção própria | bloqueado | D-12 + crédito | precisa das telas reais (D-12) e gasta créditos de narração/vídeo: só com ok |
 | T-10 | Páginas por serviço (ERP, CRM, PDV…) para busca orgânica | esperar | lançamento + 4 semanas de Search Console | escolher pelas buscas reais; antes disso seria chute |
-| T-12 | Medição sem cookie pronta e DESLIGADA: chave `medicao`, CSP libera só os 2 endereços da Cloudflare quando ligada, Privacidade muda junto | feito (não publicado) | — | 2026-12-30; teste 9c + sabotagem |
-| T-13 | Comparativo honesto "Planilha × sistema pronto × sob medida" (C10.2) | feito (não publicado) | — | 2026-12-30; teste 9d; tabela vira cartões no celular |
+| T-12 | Medição sem cookie pronta e DESLIGADA: chave `medicao`, CSP libera só os 2 endereços da Cloudflare quando ligada, Privacidade muda junto | feito (no ar na prévia, desligado) | — | 2026-12-30; teste 9c + sabotagem; deploy 8cb6fb3 |
+| T-13 | Comparativo honesto "Planilha × sistema pronto × sob medida" (C10.2) | feito (no ar na prévia) | — | 2026-12-30; teste 9d; deploy 8cb6fb3 |
 | T-14 | E-mail `contato@contera.com.br` não recebe: o domínio não tem registro MX | bloqueado | D-13 | conferido em 2026-12-30 (DNS público, só leitura) |
 
 ## Separação de 2026-12-30 (conferida no código e no ar)
 | Item | Classe | Prova ou motivo |
 |---|---|---|
 | T-01, T-02, T-03, T-11 | já feito | portão 327 conferências "tudo certo"; prévia 200 em todas as páginas; nota 86,4 |
-| T-12, T-13 | feito agora (esperando publicar) | commits com `[CF-Pages-Skip]` (salvos no GitHub, NÃO publicados) |
+| T-12, T-13 | feito e publicado na prévia | "Pode publicar a prévia" (30/12) → deploy `8cb6fb3` conferido no ar |
 | T-04 | depende do dono | D-02/D-03: dado real + autorização escrita |
 | T-05 | depende do dono | D-05 (código já pronto) |
 | T-06 | depende do dono (e de advogado) | D-06 |

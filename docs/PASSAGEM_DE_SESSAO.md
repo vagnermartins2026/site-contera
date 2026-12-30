@@ -5,10 +5,9 @@
 ## RETOMADA — 2026-12-30 (adiantar o backlog sem publicar)
 
 ### Estado
-- **No ar (prévia):** https://site-contera.pages.dev = commit `904352d` (22/12), nota 86,4 Forte, noindex. Conferido em 30/12: todas as páginas 200, 404 certo, cabeçalhos de segurança ok.
-- **Pronto e NÃO publicado** (dono pediu em 30/12: "sem o meu ok, não publique"): comparativo (T-13) e medição sem cookie desligada (T-12).
-  Os commits levam `[CF-Pages-Skip]` na mensagem: ficam salvos no GitHub e a Cloudflare NÃO publica.
-- **Em andamento:** nada. Revisão independente: BLOQUEADO (id repetido) → corrigido → reconferência LIBERADO. Bateria completa: 327 conferências "tudo certo". Esperando "Pode publicar a prévia".
+- **No ar (prévia):** https://site-contera.pages.dev = commit `8cb6fb3` (publicado em 30/12 com "Pode publicar a prévia"), noindex. Conferido no ar: 8 endereços certos (404 onde deve), comparativo, ids únicos, 7 links de WhatsApp, calculadora R$ 5.265,00 a 360 e 1280 px, sem rolagem lateral, 0 erro no console, CSP sem medição, robots Disallow.
+- **Regra de 30/12:** publicar só com a frase do dono. Commits de trabalho levam `[CF-Pages-Skip]` (salvos no GitHub, Cloudflare não publica).
+- **Em andamento:** nada. Revisão independente: BLOQUEADO (id repetido) → corrigido → reconferência LIBERADO. Bateria completa: 327 conferências "tudo certo". Publicado em 30/12.
 - **Achado:** contera.com.br sem MX → `contato@` não recebe (D-13).
 
 ### Como publicar quando o dono disser "Pode publicar a prévia"
@@ -16,7 +15,7 @@
 - Voltar atrás: "Rollback" no Pages para o deploy do `904352d`.
 
 ### Próximos passos (por prioridade)
-1. FEITO: revisão, correção, bateria e commit com `[CF-Pages-Skip]`. Falta só a frase "Pode publicar a prévia".
+1. FEITO e publicado (deploy 8cb6fb3). Voltar: Rollback no Pages para `904352d`.
 2. Dono: D-13 (e-mail), D-02/D-03 (cases), D-12 (prints), D-05, D-06, D-07, D-08 — ver `site/BACKLOG_DONO.md`.
 3. Nunca ligar `indexar:true` sem "D-08 pode lançar".
 

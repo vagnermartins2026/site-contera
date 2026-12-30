@@ -25,7 +25,6 @@
 ## O que eu faço com a sua frase (preparado, esperando o "sim")
 | Pacote | O que muda no ar | Como provei e como desfaço | Frase para liberar |
 |---|---|---|---|
-| Publicar a prévia de 30/12 | Comparativo novo na página e preparo (desligado) da medição; Privacidade troca a marca [DECIDIR] da medição por "não usamos medição de terceiros" | 327 conferências "tudo certo" (com navegador, 10 larguras) + revisão independente com reconferência; desfaz publicando de novo o commit `904352d` (botão "Rollback" do Pages) | `Pode publicar a prévia` |
 | Lançamento | Google passa a ver o site | `node site/teste.mjs --lancamento` em "tudo certo"; desfaz voltando `indexar:false` e publicando | `D-08 pode lançar` |
 
 ## Plano até o lançamento
@@ -44,5 +43,6 @@
 | 2026-12-02 | — | Tipo: fábrica de sistemas B2B, sem preço público | Estrutura de cases, método, serviços, compromissos e FAQ |
 | 2026-12-02 | — | Ação principal: WhatsApp | Botões prontos; usam e-mail até o número chegar (D-01) |
 | 2026-12-22 | D-01 | WhatsApp 5519982147840 | Na config; todos os botões abrem o WhatsApp com mensagem pronta; horário escrito abaixo do botão do topo |
+| 2026-12-30 | — | "Pode publicar a prévia" | Comparativo e medição preparada (desligada) no ar em site-contera.pages.dev (deploy `8cb6fb3`); voltar = Rollback para `904352d` |
 | 2026-12-22 | D-04 | "Criar a prévia" | Projeto `site-contera` no Cloudflare Pages ligado ao GitHub (ramo `claude/eager-faraday-7dhm3v`), endereço https://site-contera.pages.dev |
 | 2026-12-02 | — | Provas: cases com nome, cases sem nome e depoimentos | Moldes marcados como rascunho até os dados chegarem (D-02, D-03) |

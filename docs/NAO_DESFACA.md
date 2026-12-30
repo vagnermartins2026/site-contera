@@ -8,6 +8,8 @@
 | 2026-12-02 | Site estático no repositório, sem builder | Sem crédito de builder, rápido, versionado | conversa de 2026-12-02; `site/` |
 | 2026-12-02 | B2B sob medida, sem preço público | Preço depende do escopo | `site/BACKLOG_DONO.md` D-09 |
 | 2026-12-22 | Pacote de conteúdo aprovado ("Aplicar o pacote"): H1, subtítulo, dores e calculadora | Nota da estrategista abaixo de 75 | commit do pacote |
+| 2026-12-30 | Comparativo publicado na prévia ("Pode publicar a prévia") | Pedido de adiantar o backlog; revisão independente LIBERADO | deploy `8cb6fb3` |
+| 2026-12-30 | Publicar só com a frase do dono; salvar com `[CF-Pages-Skip]` até lá | Pedido do dono em 30/12 | conversa de 30/12 |
 | 2026-12-02 | Prova só real (rascunho trava o lançamento) | Regra de prova honesta | `site/teste.mjs` §10 |
 
 ## 2. Configurações que já quebraram produção (não voltar atrás)
