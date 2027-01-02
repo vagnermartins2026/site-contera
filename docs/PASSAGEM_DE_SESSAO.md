@@ -15,6 +15,9 @@
 - T-16 modelo de pedido de case `docs/MODELO_PEDIDO_CASE.md`.
 - T-17 og.png novo (logo oficial + frase). Bateria completa: 334 conferências "tudo certo"; revisão independente LIBERADO COM RESSALVAS → corrigido → reconferência LIBERADO. Publicado e conferido no ar (og.png nova servida, 0 erro, sem rolagem lateral).
 
+### D-13 (e-mail) — onde parou em 02/01
+- POST /zones recusado: a credencial não tem `zone.create`. O dono adiciona o domínio no painel (passo em BACKLOG_DONO D-13). Depois: criar regra do Email Routing contato@ → e-mail do dono (ele confirma o link de verificação) e conferir MX/SPF.
+
 ### Como publicar quando o dono disser "Pode publicar a prévia"
 - Disparar um deploy do ramo pela API do Pages (POST `/accounts/<conta>/pages/projects/site-contera/deployments` com `branch=claude/eager-faraday-7dhm3v`) ou fazer o próximo commit SEM a marca. Conferir no ar (páginas 200, `#comparativo`, CSP).
 - Voltar atrás: "Rollback" no Pages para o deploy do `904352d`.
