@@ -25,7 +25,7 @@
 ## O que eu faço com a sua frase (preparado, esperando o "sim")
 | Pacote | O que muda no ar | Como provei e como desfaço | Frase para liberar |
 |---|---|---|---|
-| Publicar a prévia de 02/01 | Imagem nova do link compartilhado (logo + frase da marca); páginas legais continuam iguais | 331 conferências "tudo certo"; desfaz com Rollback para o deploy `8cb6fb3` | `Pode publicar a prévia` |
+| Publicar a prévia de 02/01 | Imagem nova do link compartilhado (logo + frase da marca); páginas legais continuam iguais | 334 conferências "tudo certo" + revisão independente com reconferência (LIBERADO); desfaz com Rollback para o deploy `8cb6fb3` | `Pode publicar a prévia` |
 | Lançamento | Google passa a ver o site | `node site/teste.mjs --lancamento` em "tudo certo"; desfaz voltando `indexar:false` e publicando | `D-08 pode lançar` |
 
 ## Plano até o lançamento

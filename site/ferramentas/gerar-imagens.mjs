@@ -11,8 +11,6 @@ import { CORES, MARCA } from "../marca.config.mjs";
 const require = createRequire(import.meta.url);
 const { chromium } = require("playwright");
 const PUB = join(dirname(fileURLToPath(import.meta.url)), "..", "public");
-const mono = readFileSync(join(PUB, "marca", "monograma.svg"), "utf8");
-const monoUri = "data:image/svg+xml;base64," + Buffer.from(mono).toString("base64");
 
 // favicon.svg = monograma em quadrado Obsidian (legível em aba clara e escura)
 const favSvg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="${CORES.obsidian}"/><g transform="translate(15.2 10.5) scale(0.0512)"><path d="M0 0H656V110H110V730H656V840H0Z" fill="#4F46E5"/><path d="M336 268L336 377L412 377L495 419.5L412 462L336 462L336 571L413 571L638 419.5L413 268Z" fill="#4F46E5"/></g></svg>`;

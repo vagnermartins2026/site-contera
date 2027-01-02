@@ -55,6 +55,8 @@ const js = readFileSync(join(RAIZ, "src", "site.js"), "utf8");
 const calcJs = readFileSync(join(RAIZ, "src", "calculadora.js"), "utf8");
 const V_CALC = hashDe(calcJs);
 const V_CSS = hashDe(css);
+const OG = join(RAIZ, "public", "og.png");
+const V_OG = existsSync(OG) ? hashDe(readFileSync(OG)) : "0"; // muda o endereço quando a imagem muda (WhatsApp guarda a antiga)
 const V_JS = hashDe(js);
 
 // ---------- partes comuns ----------
@@ -77,14 +79,14 @@ function head({ titulo, descricao, caminho, jsonld = [] }) {
 <meta property="og:title" content="${h(titulo)}">
 <meta property="og:description" content="${h(descricao)}">
 <meta property="og:url" content="${h(canonical)}">
-<meta property="og:image" content="${h(BASE)}og.png">
+<meta property="og:image" content="${h(BASE)}og.png?v=${V_OG}">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Logo da Contera com a frase: ${h(MARCA.tagline)}">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="${h(titulo)}">
 <meta name="twitter:description" content="${h(descricao)}">
-<meta name="twitter:image" content="${h(BASE)}og.png">
+<meta name="twitter:image" content="${h(BASE)}og.png?v=${V_OG}">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/icone-192.png" type="image/png" sizes="192x192">
@@ -516,7 +518,7 @@ ${rodape()}
 }
 
 const L = C.LEGAL;
-const versaoLegal = () => (L.data ? `1.0 · ${h(L.data)}` : "0.1 (rascunho) · [PREENCHER data]");
+const versaoLegal = () => (C.CHAVES.legaisRevisados && L.data ? `1.0 · ${h(L.data)}` : "0.1 (rascunho) · [PREENCHER data]");
 
 const termos = () =>
   paginaLegal({
@@ -559,7 +561,7 @@ const privacidade = () =>
 <h2>4. Quando você fala com a gente</h2>
 <p>Se você nos chama por e-mail${CONTATO.whatsapp ? " ou WhatsApp" : ""}, recebemos o que você escolher enviar (nome, empresa, telefone, e-mail e a mensagem). Usamos esses dados só para responder e, se houver interesse, preparar uma proposta. Base legal: procedimentos preliminares a contrato, a seu pedido (art. 7º, V, da LGPD).</p>
 <h2>5. Por quanto tempo guardamos</h2>
-<p>${L.guardaMeses ? `As conversas que não viram contrato são guardadas por até ${Number(L.guardaMeses)} meses depois do último contato e então apagadas. Se virarem contrato, os dados passam a seguir o contrato e os prazos exigidos por lei.` : "[DECIDIR: prazo de guarda das conversas comerciais que não viram contrato, por exemplo 12 meses.]"}</p>
+<p>${L.guardaMeses ? `As conversas que não viram contrato são guardadas por até ${Number(L.guardaMeses)} meses depois do último contato e então eliminadas, salvo quando a lei exigir guardar ou para defesa de direitos. Se virarem contrato, os dados passam a seguir o contrato e os prazos exigidos por lei.` : "[DECIDIR: prazo de guarda das conversas comerciais que não viram contrato, por exemplo 12 meses.]"}</p>
 <h2>6. Com quem compartilhamos</h2>
 <p>Não vendemos dados. Usamos fornecedores para operar: hospedagem do site (Cloudflare), e-mail ${L.provedorEmail ? `(${h(L.provedorEmail)})` : "[PREENCHER: provedor]"} e WhatsApp (Meta), cada um com política própria.</p>
 <h2>7. Seus direitos</h2>

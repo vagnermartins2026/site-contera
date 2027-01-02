@@ -176,9 +176,19 @@ for (const [arq, pag] of Object.entries(html)) {
   conferir(/class="calc-nota"[^>]*>[^<]*exemplo/i.test(idx), "calculadora sem o aviso de que os valores iniciais são exemplo");
 }
 
+// 9f. data legal não aparece como versão 1.0 enquanto os textos não forem dados como revisados
+{
+  const d = C.LEGAL.data; C.LEGAL.data = "01/02/2027";
+  try { construir(); conferir(!/1\.0 · 01\/02\/2027/.test(ler("termos.html")), "versão 1.0 aparece com os textos ainda em rascunho"); }
+  finally { C.LEGAL.data = d; construir(); }
+}
+// og:image com versão (o WhatsApp guarda a imagem antiga se o endereço não mudar)
+conferir(/og\.png\?v=[0-9a-f]{10}"/.test(idx), "og:image sem ?v= de versão");
+
 // 9e. textos legais (D-06): com as 6 decisões preenchidas não sobra marca e os valores aparecem; vazio = marcas de hoje
 {
   const orig = { ...C.LEGAL }, revOrig = C.CHAVES.legaisRevisados;
+  try {
   C.CHAVES.legaisRevisados = true;
   Object.assign(C.LEGAL, { data: "01/02/2027", encarregado: "Pessoa Teste", guardaMeses: 12, provedorEmail: "Provedor Teste", foro: "Cidade Teste/UF", marcasClientes: true });
   construir();
@@ -186,10 +196,13 @@ for (const [arq, pag] of Object.entries(html)) {
   const sobra = (t + pv).match(/\[(PREENCHER|CONFIRMAR|DECIDIR)[^\]]*\]/g) || [];
   conferir(sobra.length === 0 && !/aviso-rascunho/.test(t + pv), `textos legais preenchidos ainda têm marca ou faixa de rascunho: ${sobra.join(" | ")}`);
   conferir(/1\.0 · 01\/02\/2027/.test(t) && /1\.0 · 01\/02\/2027/.test(pv), "versão/data legal não aparece");
+  conferir(/eliminadas, salvo quando a lei exigir/.test(pv), "guarda sem a ressalva legal");
   conferir(pv.includes("Pessoa Teste") && /até 12 meses/.test(pv) && pv.includes("(Provedor Teste)") && t.includes("comarca de Cidade Teste/UF") && /com autorização escrita/.test(t), "valores legais não aparecem no lugar certo");
-  Object.assign(C.LEGAL, orig);
-  C.CHAVES.legaisRevisados = revOrig;
-  construir();
+  } finally {
+    Object.assign(C.LEGAL, orig);
+    C.CHAVES.legaisRevisados = revOrig;
+    construir();
+  }
   conferir(ler("privacidade.html") === html["privacidade.html"] && ler("termos.html") === html["termos.html"], "textos legais não voltaram ao estado da config depois do teste");
 }
 

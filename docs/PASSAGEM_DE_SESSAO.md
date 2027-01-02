@@ -13,7 +13,7 @@
 ### Adiantado em 02/01/2027 (salvo com `[CF-Pages-Skip]`, NÃO publicado)
 - T-15 textos legais em `LEGAL` (vazio = página idêntica à atual; conferido byte a byte) + proposta `docs/PROPOSTA_TEXTOS_LEGAIS.md`.
 - T-16 modelo de pedido de case `docs/MODELO_PEDIDO_CASE.md`.
-- T-17 og.png novo (logo oficial + frase). Bateria completa: 331 conferências "tudo certo". Falta "Pode publicar a prévia".
+- T-17 og.png novo (logo oficial + frase). Bateria completa: 334 conferências "tudo certo"; revisão independente LIBERADO COM RESSALVAS → corrigido → reconferência LIBERADO. Falta "Pode publicar a prévia".
 
 ### Como publicar quando o dono disser "Pode publicar a prévia"
 - Disparar um deploy do ramo pela API do Pages (POST `/accounts/<conta>/pages/projects/site-contera/deployments` com `branch=claude/eager-faraday-7dhm3v`) ou fazer o próximo commit SEM a marca. Conferir no ar (páginas 200, `#comparativo`, CSP).

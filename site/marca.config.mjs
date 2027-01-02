@@ -25,7 +25,7 @@ export const LEGAL = {
   guardaMeses: null, // meses de guarda das conversas que não viram contrato (número)
   provedorEmail: null, // quem entrega o e-mail, ex.: "Cloudflare (encaminhamento) e Google (Gmail)"
   foro: null, // ex.: "Campinas/SP"
-  marcasClientes: null, // true quando todo nome de cliente nos cases tiver autorização escrita
+  marcasClientes: null, // true quando todo nome de cliente nos cases tiver autorização escrita (sem nenhum cliente nomeado também é true)
 };
 
 export const MARCA = {
