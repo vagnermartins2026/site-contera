@@ -17,6 +17,17 @@ export const CHAVES = {
   medicao: false, // D-05: medição de visitas SEM cookie (Cloudflare Web Analytics, injetada pelo Pages). Liga só com "D-05 ok".
 };
 
+// Decisões dos textos legais (D-06). null = ainda não decidido → a página mostra a marca [PREENCHER]/[DECIDIR]/[CONFIRMAR]
+// e o lançamento fica travado. Recomendação de cada item: docs/PROPOSTA_TEXTOS_LEGAIS.md.
+export const LEGAL = {
+  data: null, // ex.: "05/01/2027" — data da versão aprovada
+  encarregado: null, // nome da pessoa encarregada de dados (DPO)
+  guardaMeses: null, // meses de guarda das conversas que não viram contrato (número)
+  provedorEmail: null, // quem entrega o e-mail, ex.: "Cloudflare (encaminhamento) e Google (Gmail)"
+  foro: null, // ex.: "Campinas/SP"
+  marcasClientes: null, // true quando todo nome de cliente nos cases tiver autorização escrita
+};
+
 export const MARCA = {
   nome: "Contera",
   grupo: "Grupo Contabilize",

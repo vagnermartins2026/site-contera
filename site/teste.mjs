@@ -176,6 +176,23 @@ for (const [arq, pag] of Object.entries(html)) {
   conferir(/class="calc-nota"[^>]*>[^<]*exemplo/i.test(idx), "calculadora sem o aviso de que os valores iniciais são exemplo");
 }
 
+// 9e. textos legais (D-06): com as 6 decisões preenchidas não sobra marca e os valores aparecem; vazio = marcas de hoje
+{
+  const orig = { ...C.LEGAL }, revOrig = C.CHAVES.legaisRevisados;
+  C.CHAVES.legaisRevisados = true;
+  Object.assign(C.LEGAL, { data: "01/02/2027", encarregado: "Pessoa Teste", guardaMeses: 12, provedorEmail: "Provedor Teste", foro: "Cidade Teste/UF", marcasClientes: true });
+  construir();
+  const t = ler("termos.html"), pv = ler("privacidade.html");
+  const sobra = (t + pv).match(/\[(PREENCHER|CONFIRMAR|DECIDIR)[^\]]*\]/g) || [];
+  conferir(sobra.length === 0 && !/aviso-rascunho/.test(t + pv), `textos legais preenchidos ainda têm marca ou faixa de rascunho: ${sobra.join(" | ")}`);
+  conferir(/1\.0 · 01\/02\/2027/.test(t) && /1\.0 · 01\/02\/2027/.test(pv), "versão/data legal não aparece");
+  conferir(pv.includes("Pessoa Teste") && /até 12 meses/.test(pv) && pv.includes("(Provedor Teste)") && t.includes("comarca de Cidade Teste/UF") && /com autorização escrita/.test(t), "valores legais não aparecem no lugar certo");
+  Object.assign(C.LEGAL, orig);
+  C.CHAVES.legaisRevisados = revOrig;
+  construir();
+  conferir(ler("privacidade.html") === html["privacidade.html"] && ler("termos.html") === html["termos.html"], "textos legais não voltaram ao estado da config depois do teste");
+}
+
 // 10. lançamento
 const tudo = Object.values(html).join("\n") + ler("llms.txt");
 const marcas = tudo.match(/\[(PREENCHER|CONFIRMAR|DECIDIR)[^\]]*\]/g) || [];
@@ -184,6 +201,7 @@ if (LANCAMENTO) {
   conferir(rascunhos === 0, `${rascunhos} case(s)/depoimento(s) ainda são rascunho (D-02/D-03)`);
   conferir(marcas.length === 0, `${marcas.length} marca(s) [PREENCHER/CONFIRMAR/DECIDIR] no site (D-06)`);
   conferir(C.CHAVES.legaisRevisados, "Termos e Privacidade ainda não revisados (D-06)");
+  conferir(Object.values(C.LEGAL).every((v) => v !== null && v !== ""), "decisões legais em branco em LEGAL (D-06)");
   conferir(Boolean(C.CONTATO.whatsapp), "WhatsApp não configurado (D-01)");
   conferir(C.CHAVES.indexar, "indexar:false — o lançamento liga o Google (D-08)");
   conferir(!/faixa-previa/.test(idx), "faixa de prévia ainda aparece");

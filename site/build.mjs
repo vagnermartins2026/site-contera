@@ -80,7 +80,7 @@ function head({ titulo, descricao, caminho, jsonld = [] }) {
 <meta property="og:image" content="${h(BASE)}og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Monograma da Contera">
+<meta property="og:image:alt" content="Logo da Contera com a frase: ${h(MARCA.tagline)}">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="${h(titulo)}">
 <meta name="twitter:description" content="${h(descricao)}">
@@ -515,13 +515,16 @@ ${rodape()}
 `;
 }
 
+const L = C.LEGAL;
+const versaoLegal = () => (L.data ? `1.0 · ${h(L.data)}` : "0.1 (rascunho) · [PREENCHER data]");
+
 const termos = () =>
   paginaLegal({
     caminho: "/termos",
     titulo: "Termos de uso do site — Contera",
     descricao: "Condições de uso do site da Contera, a área de tecnologia do Grupo Contabilize, em Campinas/SP.",
     h1: "Termos de uso do site",
-    versao: "0.1 (rascunho) · [PREENCHER data]",
+    versao: versaoLegal(),
     corpo: `
 <h2>1. Quem somos</h2>
 <p>Este site é mantido por ${h(EMPRESA.razaoSocial)}, ${h(EMPRESA.observacao)}, CNPJ ${h(EMPRESA.cnpj)}, ${h(EMPRESA.endereco)}, e-mail ${h(EMPRESA.email)}.</p>
@@ -530,13 +533,13 @@ const termos = () =>
 <h2>3. Contratação</h2>
 <p>Nenhuma contratação acontece pelo site. Valores, prazos e condições só valem quando constam de proposta comercial e contrato assinados pelas partes.</p>
 <h2>4. Conteúdo e marca</h2>
-<p>Os textos, a marca Contera e os elementos visuais deste site pertencem à Contera ou são usados com autorização. As telas mostradas são ilustrativas e usam dados fictícios. [CONFIRMAR: autorização de uso das marcas e nomes de clientes citados nos cases.]</p>
+<p>Os textos, a marca Contera e os elementos visuais deste site pertencem à Contera ou são usados com autorização. As telas mostradas são ilustrativas e usam dados fictícios.${L.marcasClientes ? " Nomes e marcas de clientes citados nos cases são usados com autorização escrita de cada um." : " [CONFIRMAR: autorização de uso das marcas e nomes de clientes citados nos cases.]"}</p>
 <h2>5. Links externos</h2>
 <p>Alguns botões levam a serviços de terceiros, como o WhatsApp e o seu aplicativo de e-mail, que têm termos e políticas próprios.</p>
 <h2>6. Alterações</h2>
 <p>Estes termos podem ser atualizados. A versão e a data ficam no topo desta página.</p>
 <h2>7. Foro</h2>
-<p>Fica eleito o foro da comarca de [CONFIRMAR: Campinas/SP], com as ressalvas da legislação de defesa do consumidor.</p>`,
+<p>Fica eleito o foro da comarca de ${L.foro ? h(L.foro) : "[CONFIRMAR: Campinas/SP]"}, com as ressalvas da legislação de defesa do consumidor.</p>`,
   });
 
 const privacidade = () =>
@@ -545,20 +548,20 @@ const privacidade = () =>
     titulo: "Privacidade e LGPD — Contera",
     descricao: "Como a Contera trata dados pessoais no site e no contato comercial, conforme a Lei Geral de Proteção de Dados (LGPD).",
     h1: "Privacidade e LGPD",
-    versao: "0.1 (rascunho) · [PREENCHER data]",
+    versao: versaoLegal(),
     corpo: `
 <h2>1. Controladora</h2>
 <p>${h(EMPRESA.razaoSocial)}, ${h(EMPRESA.observacao)}, CNPJ ${h(EMPRESA.cnpj)}, ${h(EMPRESA.endereco)}.</p>
 <h2>2. Encarregado (DPO)</h2>
-<p>[PREENCHER: nome do encarregado] — contato: ${h(EMPRESA.email)}.</p>
+<p>${L.encarregado ? h(L.encarregado) : "[PREENCHER: nome do encarregado]"} — contato: ${h(EMPRESA.email)}.</p>
 <h2>3. O que o site coleta</h2>
 <p>Este site não tem formulário, cadastro nem login, e não usa cookies de publicidade ou de rastreamento. A hospedagem (Cloudflare) registra dados técnicos de acesso, como endereço IP e navegador, para segurança e funcionamento. ${h(textoMedicao(Boolean(C.CHAVES.medicao)))}</p>
 <h2>4. Quando você fala com a gente</h2>
 <p>Se você nos chama por e-mail${CONTATO.whatsapp ? " ou WhatsApp" : ""}, recebemos o que você escolher enviar (nome, empresa, telefone, e-mail e a mensagem). Usamos esses dados só para responder e, se houver interesse, preparar uma proposta. Base legal: procedimentos preliminares a contrato, a seu pedido (art. 7º, V, da LGPD).</p>
 <h2>5. Por quanto tempo guardamos</h2>
-<p>[DECIDIR: prazo de guarda das conversas comerciais que não viram contrato, por exemplo 12 meses.]</p>
+<p>${L.guardaMeses ? `As conversas que não viram contrato são guardadas por até ${Number(L.guardaMeses)} meses depois do último contato e então apagadas. Se virarem contrato, os dados passam a seguir o contrato e os prazos exigidos por lei.` : "[DECIDIR: prazo de guarda das conversas comerciais que não viram contrato, por exemplo 12 meses.]"}</p>
 <h2>6. Com quem compartilhamos</h2>
-<p>Não vendemos dados. Usamos fornecedores para operar: hospedagem do site (Cloudflare), e-mail [PREENCHER: provedor] e WhatsApp (Meta), cada um com política própria.</p>
+<p>Não vendemos dados. Usamos fornecedores para operar: hospedagem do site (Cloudflare), e-mail ${L.provedorEmail ? `(${h(L.provedorEmail)})` : "[PREENCHER: provedor]"} e WhatsApp (Meta), cada um com política própria.</p>
 <h2>7. Seus direitos</h2>
 <p>Você pode pedir confirmação, acesso, correção, eliminação, portabilidade e informações sobre compartilhamento dos seus dados, e revogar consentimento, escrevendo para ${h(EMPRESA.email)}. Também pode reclamar à Autoridade Nacional de Proteção de Dados (ANPD).</p>
 <h2>8. Cookies</h2>

@@ -1,11 +1,12 @@
-// gerar-imagens.mjs — gera og.png (1200×630, sem texto, essencial no quadrado central), ícones e favicon.
+// gerar-imagens.mjs — gera og.png (1200×630: logo oficial + frase da marca, tudo dentro do quadrado central de 630 px,
+// que é o recorte do WhatsApp em tela pequena), ícones e favicon.
 // Precisa do Playwright (já instalado no ambiente do Claude). Rode de novo se a marca ou a cor mudar.
 // Uso: node site/ferramentas/gerar-imagens.mjs
 import { readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { createRequire } from "node:module";
-import { CORES } from "../marca.config.mjs";
+import { CORES, MARCA } from "../marca.config.mjs";
 
 const require = createRequire(import.meta.url);
 const { chromium } = require("playwright");
@@ -18,9 +19,16 @@ const favSvg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rec
 writeFileSync(join(PUB, "favicon.svg"), favSvg);
 const favUri = "data:image/svg+xml;base64," + Buffer.from(favSvg).toString("base64");
 
-const og = `<html><body style="margin:0"><div style="width:1200px;height:630px;background:${CORES.obsidian};position:relative;overflow:hidden">
+// Logo OFICIAL (arquivo de site/public/marca, nunca recriada com texto) e a frase da marca em Geist, da config.
+const logoUri = "data:image/svg+xml;base64," + readFileSync(join(PUB, "marca", "contera-escuro.svg")).toString("base64");
+const geistUri = "data:font/woff2;base64," + readFileSync(join(PUB, "fonts", "Geist-SemiBold.woff2")).toString("base64");
+const [frase1, ...resto] = MARCA.tagline.split(" para ");
+const og = `<html><head><style>@font-face{font-family:G;src:url(${geistUri}) format("woff2");font-weight:600}</style></head><body style="margin:0"><div style="width:1200px;height:630px;background:${CORES.obsidian};position:relative;overflow:hidden">
 <div style="position:absolute;inset:0;opacity:.55;background-image:linear-gradient(#233043 1px,transparent 1px),linear-gradient(90deg,#233043 1px,transparent 1px);background-size:56px 56px"></div>
-<img src="${monoUri}" style="position:absolute;left:50%;top:50%;height:300px;transform:translate(-50%,-50%)">
+<div style="position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:560px;text-align:center">
+<img src="${logoUri}" style="width:520px;display:block;margin:0 auto">
+<p style="margin:34px 0 0;font:600 38px/1.25 G;letter-spacing:-0.01em;color:${CORES.frost}">${frase1}<br><span style="color:${CORES.voltageClaro}">para ${resto.join(" para ")}</span></p>
+</div>
 </div></body></html>`;
 
 const icone = (px) => `<html><body style="margin:0;background:transparent"><img src="${favUri}" style="width:${px}px;height:${px}px;display:block"></body></html>`;

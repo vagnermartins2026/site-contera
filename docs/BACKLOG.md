@@ -17,6 +17,9 @@
 | T-10 | Páginas por serviço (ERP, CRM, PDV…) para busca orgânica | esperar | lançamento + 4 semanas de Search Console | escolher pelas buscas reais; antes disso seria chute |
 | T-12 | Medição sem cookie pronta e DESLIGADA: chave `medicao`, CSP libera só os 2 endereços da Cloudflare quando ligada, Privacidade muda junto | feito (no ar na prévia, desligado) | — | 2026-12-30; teste 9c + sabotagem; deploy 8cb6fb3 |
 | T-13 | Comparativo honesto "Planilha × sistema pronto × sob medida" (C10.2) | feito (no ar na prévia) | — | 2026-12-30; teste 9d; deploy 8cb6fb3 |
+| T-15 | Textos legais prontos para aprovar: 6 decisões num lugar só (`LEGAL`), proposta com recomendação, teste 9e (preenchido = zero marca) e lançamento exige as 6 | feito (não publicado; página igual à de hoje) | D-06 para preencher | 2027-01-02; `docs/PROPOSTA_TEXTOS_LEGAIS.md` |
+| T-16 | Modelo de mensagem para o dono pedir case + autorização ao cliente | feito | — | 2027-01-02; `docs/MODELO_PEDIDO_CASE.md` (o dono envia; o Claude não manda mensagem a cliente) |
+| T-17 | Imagem de compartilhamento (WhatsApp) com logo oficial + frase da marca, dentro do recorte quadrado | feito (não publicado) | "pode publicar" | 2027-01-02; 43 KB, 1200×630 |
 | T-14 | E-mail `contato@contera.com.br` não recebe: o domínio não tem registro MX | bloqueado | D-13 | conferido em 2026-12-30 (DNS público, só leitura) |
 
 ## Separação de 2026-12-30 (conferida no código e no ar)
